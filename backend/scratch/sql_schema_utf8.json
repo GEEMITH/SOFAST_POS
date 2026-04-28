@@ -1,0 +1,3328 @@
+﻿{
+  "customer": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "name",
+      "type": "nvarchar"
+    },
+    {
+      "name": "address",
+      "type": "nvarchar"
+    },
+    {
+      "name": "telephone",
+      "type": "nvarchar"
+    },
+    {
+      "name": "telephone1",
+      "type": "nvarchar"
+    },
+    {
+      "name": "brand",
+      "type": "nvarchar"
+    },
+    {
+      "name": "model",
+      "type": "nvarchar"
+    },
+    {
+      "name": "vehicleno",
+      "type": "nvarchar"
+    },
+    {
+      "name": "engineno",
+      "type": "nvarchar"
+    },
+    {
+      "name": "chessisno",
+      "type": "nvarchar"
+    },
+    {
+      "name": "datepurchased",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "lastentry",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "dueamount",
+      "type": "money"
+    },
+    {
+      "name": "creditlimit",
+      "type": "money"
+    },
+    {
+      "name": "cusgtn",
+      "type": "int"
+    },
+    {
+      "name": "BadDetor",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Route",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    },
+    {
+      "name": "CreditPeriod",
+      "type": "int"
+    },
+    {
+      "name": "Category",
+      "type": "nchar"
+    },
+    {
+      "name": "Color",
+      "type": "nchar"
+    },
+    {
+      "name": "YearMake",
+      "type": "int"
+    },
+    {
+      "name": "1Meter",
+      "type": "numeric"
+    },
+    {
+      "name": "1Service",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "AccNo",
+      "type": "char"
+    },
+    {
+      "name": "Target",
+      "type": "float"
+    },
+    {
+      "name": "Use2Price",
+      "type": "int"
+    },
+    {
+      "name": "Completed",
+      "type": "int"
+    },
+    {
+      "name": "VATNo",
+      "type": "nchar"
+    },
+    {
+      "name": "NotVisible",
+      "type": "int"
+    },
+    {
+      "name": "LoyaltyId",
+      "type": "char"
+    },
+    {
+      "name": "Rep",
+      "type": "char"
+    },
+    {
+      "name": "DOB",
+      "type": "smalldatetime"
+    }
+  ],
+  "PACKAGESTICKER": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    }
+  ],
+  "invtra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "discount1",
+      "type": "float"
+    },
+    {
+      "name": "discount2",
+      "type": "float"
+    },
+    {
+      "name": "discount2Type",
+      "type": "int"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "smallint"
+    },
+    {
+      "name": "grnRate",
+      "type": "float"
+    },
+    {
+      "name": "return",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "couponNo",
+      "type": "char"
+    },
+    {
+      "name": "trdate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Rate",
+      "type": "float"
+    },
+    {
+      "name": "cusWaranty",
+      "type": "float"
+    },
+    {
+      "name": "Worker",
+      "type": "char"
+    },
+    {
+      "name": "Worker1",
+      "type": "char"
+    },
+    {
+      "name": "Worker2",
+      "type": "char"
+    },
+    {
+      "name": "WorkerAmt",
+      "type": "numeric"
+    },
+    {
+      "name": "WorkerAmt1",
+      "type": "numeric"
+    },
+    {
+      "name": "WorkerAmt2",
+      "type": "numeric"
+    },
+    {
+      "name": "EntryType",
+      "type": "int"
+    },
+    {
+      "name": "GroupCode",
+      "type": "nchar"
+    },
+    {
+      "name": "BOXNO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "RONO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "MACHINENO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "TANKNO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Completed",
+      "type": "int"
+    },
+    {
+      "name": "Incentive",
+      "type": "numeric"
+    },
+    {
+      "name": "FreeIssue",
+      "type": "numeric"
+    },
+    {
+      "name": "RecDate",
+      "type": "smalldatetime"
+    }
+  ],
+  "gren": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "grnno",
+      "type": "int"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    }
+  ],
+  "gtnSerial": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "SystemRef",
+      "type": "nchar"
+    }
+  ],
+  "invoice": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "cuscode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "meter",
+      "type": "float"
+    },
+    {
+      "name": "jobdone",
+      "type": "nvarchar"
+    },
+    {
+      "name": "jobdone1",
+      "type": "nvarchar"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "DiscountTotalBill",
+      "type": "float"
+    },
+    {
+      "name": "cusname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "regcus",
+      "type": "int"
+    },
+    {
+      "name": "paid",
+      "type": "float"
+    },
+    {
+      "name": "systemref",
+      "type": "nvarchar"
+    },
+    {
+      "name": "jobsheet",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "paidby",
+      "type": "int"
+    },
+    {
+      "name": "user",
+      "type": "char"
+    },
+    {
+      "name": "Remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SetDiscount",
+      "type": "float"
+    },
+    {
+      "name": "InvType",
+      "type": "int"
+    },
+    {
+      "name": "Computer",
+      "type": "nchar"
+    },
+    {
+      "name": "CashRec",
+      "type": "float"
+    },
+    {
+      "name": "PrintCopy",
+      "type": "int"
+    },
+    {
+      "name": "MasterPO",
+      "type": "char"
+    },
+    {
+      "name": "CusPO",
+      "type": "char"
+    },
+    {
+      "name": "InvMode",
+      "type": "int"
+    },
+    {
+      "name": "Completed",
+      "type": "int"
+    }
+  ],
+  "StockSerialNo": [
+    {
+      "name": "Grn",
+      "type": "numeric"
+    },
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SerialNo",
+      "type": "nvarchar"
+    },
+    {
+      "name": "DPMCOInvDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "InvNo",
+      "type": "numeric"
+    },
+    {
+      "name": "GTNNo",
+      "type": "numeric"
+    },
+    {
+      "name": "GRENo",
+      "type": "numeric"
+    },
+    {
+      "name": "CRTNNo",
+      "type": "numeric"
+    },
+    {
+      "name": "Status",
+      "type": "int"
+    },
+    {
+      "name": "PrimarySN",
+      "type": "nvarchar"
+    },
+    {
+      "name": "CusTelephone",
+      "type": "nchar"
+    },
+    {
+      "name": "VehicleModle",
+      "type": "nchar"
+    },
+    {
+      "name": "VehicleNo",
+      "type": "nchar"
+    },
+    {
+      "name": "CusInvDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Mileage",
+      "type": "nchar"
+    },
+    {
+      "name": "WarrantyExpDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Id",
+      "type": "numeric"
+    },
+    {
+      "name": "UploadedWarrantyCard",
+      "type": "int"
+    },
+    {
+      "name": "UploadedWarranty",
+      "type": "int"
+    },
+    {
+      "name": "WarrantyClaimDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "WarrantyClaimMode",
+      "type": "int"
+    },
+    {
+      "name": "UploadSerial",
+      "type": "int"
+    },
+    {
+      "name": "UploadSales",
+      "type": "int"
+    }
+  ],
+  "InvReturn": [
+    {
+      "name": "No",
+      "type": "numeric"
+    },
+    {
+      "name": "Date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Customer",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Type",
+      "type": "int"
+    },
+    {
+      "name": "CodeDamage",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Qty",
+      "type": "float"
+    },
+    {
+      "name": "Rate",
+      "type": "float"
+    },
+    {
+      "name": "Cost",
+      "type": "float"
+    },
+    {
+      "name": "Remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Time",
+      "type": "char"
+    },
+    {
+      "name": "Active",
+      "type": "int"
+    },
+    {
+      "name": "GroupId",
+      "type": "numeric"
+    },
+    {
+      "name": "InvTraId",
+      "type": "numeric"
+    },
+    {
+      "name": "SupCode",
+      "type": "nchar"
+    },
+    {
+      "name": "SupRtnNo",
+      "type": "numeric"
+    },
+    {
+      "name": "SerialNo",
+      "type": "nchar"
+    }
+  ],
+  "STOCKMASTER": [
+    {
+      "name": "ID",
+      "type": "numeric"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "catagory",
+      "type": "nvarchar"
+    },
+    {
+      "name": "location",
+      "type": "nvarchar"
+    },
+    {
+      "name": "reorder",
+      "type": "float"
+    },
+    {
+      "name": "quantity",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "selling",
+      "type": "float"
+    },
+    {
+      "name": "selling1",
+      "type": "float"
+    },
+    {
+      "name": "selling2",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "float"
+    },
+    {
+      "name": "bikename",
+      "type": "nvarchar"
+    },
+    {
+      "name": "bikename1",
+      "type": "nvarchar"
+    },
+    {
+      "name": "bikename2",
+      "type": "nvarchar"
+    },
+    {
+      "name": "bikename3",
+      "type": "nvarchar"
+    },
+    {
+      "name": "loc1qty",
+      "type": "float"
+    },
+    {
+      "name": "loc2qty",
+      "type": "float"
+    },
+    {
+      "name": "loc3qty",
+      "type": "float"
+    },
+    {
+      "name": "loc1val",
+      "type": "float"
+    },
+    {
+      "name": "loc2val",
+      "type": "float"
+    },
+    {
+      "name": "loc3val",
+      "type": "float"
+    },
+    {
+      "name": "loc1loc",
+      "type": "nvarchar"
+    },
+    {
+      "name": "loc2loc",
+      "type": "nvarchar"
+    },
+    {
+      "name": "loc3loc",
+      "type": "nvarchar"
+    },
+    {
+      "name": "oldprice",
+      "type": "float"
+    },
+    {
+      "name": "supcode",
+      "type": "char"
+    },
+    {
+      "name": "barcode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "gencode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "suppcode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "CatId",
+      "type": "int"
+    },
+    {
+      "name": "CatRef",
+      "type": "int"
+    },
+    {
+      "name": "ProductGroup",
+      "type": "numeric"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "ReqQty1",
+      "type": "float"
+    },
+    {
+      "name": "ReqQty2",
+      "type": "float"
+    },
+    {
+      "name": "AltLoc",
+      "type": "nvarchar"
+    },
+    {
+      "name": "RoundOff",
+      "type": "float"
+    },
+    {
+      "name": "ItmCostChange",
+      "type": "int"
+    },
+    {
+      "name": "ItmType",
+      "type": "int"
+    },
+    {
+      "name": "lstStkTake",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "MaxQty",
+      "type": "float"
+    },
+    {
+      "name": "PackSize",
+      "type": "nvarchar"
+    },
+    {
+      "name": "NameSinhala",
+      "type": "nvarchar"
+    },
+    {
+      "name": "MasterPack",
+      "type": "float"
+    },
+    {
+      "name": "Note",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Remark",
+      "type": "nchar"
+    },
+    {
+      "name": "Brand",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Generic",
+      "type": "nvarchar"
+    },
+    {
+      "name": "RoundDirection",
+      "type": "int"
+    },
+    {
+      "name": "DiscountRs",
+      "type": "float"
+    },
+    {
+      "name": "Color",
+      "type": "numeric"
+    },
+    {
+      "name": "ColorRemark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "LstGrnPrice",
+      "type": "float"
+    },
+    {
+      "name": "LstGrnNo",
+      "type": "numeric"
+    },
+    {
+      "name": "LstGrnDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "LstGrnQty",
+      "type": "float"
+    },
+    {
+      "name": "LstInvNo",
+      "type": "numeric"
+    },
+    {
+      "name": "LstInvDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "LstInvQty",
+      "type": "float"
+    },
+    {
+      "name": "CusWarranty",
+      "type": "int"
+    },
+    {
+      "name": "SupWarranty",
+      "type": "int"
+    },
+    {
+      "name": "Stk0PO",
+      "type": "int"
+    },
+    {
+      "name": "Subcatagory",
+      "type": "nchar"
+    },
+    {
+      "name": "RoundOffApply",
+      "type": "int"
+    },
+    {
+      "name": "BulkItem",
+      "type": "int"
+    },
+    {
+      "name": "MPCost",
+      "type": "float"
+    },
+    {
+      "name": "Status",
+      "type": "char"
+    },
+    {
+      "name": "Status1",
+      "type": "char"
+    },
+    {
+      "name": "PriceUpdateDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "ReOrderQty",
+      "type": "float"
+    },
+    {
+      "name": "RLEDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "LinkCompany",
+      "type": "char"
+    },
+    {
+      "name": "ChangeProductGroup",
+      "type": "int"
+    },
+    {
+      "name": "CanInvBelowCost",
+      "type": "int"
+    },
+    {
+      "name": "ProductLine",
+      "type": "nchar"
+    },
+    {
+      "name": "DecimalNotAllow",
+      "type": "int"
+    },
+    {
+      "name": "Incentive",
+      "type": "decimal"
+    },
+    {
+      "name": "FreeIssueQty",
+      "type": "decimal"
+    }
+  ],
+  "BOQ": [
+    {
+      "name": "MainProduct",
+      "type": "nchar"
+    },
+    {
+      "name": "MaterialProduct",
+      "type": "nchar"
+    },
+    {
+      "name": "Qty",
+      "type": "float"
+    },
+    {
+      "name": "Type",
+      "type": "int"
+    }
+  ],
+  "ServiceLimit": [
+    {
+      "name": "Limit",
+      "type": "float"
+    },
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "type",
+      "type": "int"
+    }
+  ],
+  "Adj_Head": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "user",
+      "type": "char"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    },
+    {
+      "name": "adjtype",
+      "type": "char"
+    }
+  ],
+  "Adj_Trans": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "Rate",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    }
+  ],
+  "AdjTypes": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "TmpInvTra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "discount1",
+      "type": "float"
+    },
+    {
+      "name": "discount2Type",
+      "type": "float"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "smallint"
+    },
+    {
+      "name": "grnRate",
+      "type": "float"
+    },
+    {
+      "name": "return",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "couponNo",
+      "type": "char"
+    },
+    {
+      "name": "trdate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Rate",
+      "type": "float"
+    }
+  ],
+  "workers": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Default",
+      "type": "int"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "suplier": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "name",
+      "type": "nvarchar"
+    },
+    {
+      "name": "address",
+      "type": "nvarchar"
+    },
+    {
+      "name": "telephone",
+      "type": "nvarchar"
+    },
+    {
+      "name": "telephone1",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "TmpInvoice": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "cuscode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "meter",
+      "type": "float"
+    },
+    {
+      "name": "jobdone",
+      "type": "nvarchar"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "cusname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "regcus",
+      "type": "smallint"
+    },
+    {
+      "name": "paid",
+      "type": "float"
+    },
+    {
+      "name": "systemref",
+      "type": "nvarchar"
+    },
+    {
+      "name": "jobsheet",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "paidby",
+      "type": "int"
+    },
+    {
+      "name": "user",
+      "type": "char"
+    },
+    {
+      "name": "Remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SetDiscount",
+      "type": "float"
+    },
+    {
+      "name": "InvType",
+      "type": "int"
+    },
+    {
+      "name": "Computer",
+      "type": "nchar"
+    },
+    {
+      "name": "CashRec",
+      "type": "float"
+    }
+  ],
+  "Brand": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "catagory": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "discount",
+      "type": "int"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "Model": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "CusCategory": [
+    {
+      "name": "Code",
+      "type": "nchar"
+    },
+    {
+      "name": "Description",
+      "type": "nchar"
+    }
+  ],
+  "Document": [
+    {
+      "name": "Ref",
+      "type": "char"
+    },
+    {
+      "name": "Doc",
+      "type": "numeric"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "Type",
+      "type": "int"
+    }
+  ],
+  "menues": [
+    {
+      "name": "menu",
+      "type": "nvarchar"
+    },
+    {
+      "name": "menuname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "UserRights": [
+    {
+      "name": "user",
+      "type": "nvarchar"
+    },
+    {
+      "name": "menu",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "ProdNoteHeader": [
+    {
+      "name": "PNN",
+      "type": "numeric"
+    },
+    {
+      "name": "Date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "User",
+      "type": "nchar"
+    },
+    {
+      "name": "Cancel",
+      "type": "int"
+    }
+  ],
+  "ProdNote": [
+    {
+      "name": "PNN",
+      "type": "numeric"
+    },
+    {
+      "name": "MainProduct",
+      "type": "nchar"
+    },
+    {
+      "name": "MaterialProduct",
+      "type": "nchar"
+    },
+    {
+      "name": "FIQty",
+      "type": "float"
+    },
+    {
+      "name": "RMQty",
+      "type": "float"
+    },
+    {
+      "name": "BOQQty",
+      "type": "float"
+    },
+    {
+      "name": "Cost",
+      "type": "float"
+    },
+    {
+      "name": "Type",
+      "type": "int"
+    },
+    {
+      "name": "TransType",
+      "type": "int"
+    },
+    {
+      "name": "RtnQty",
+      "type": "float"
+    }
+  ],
+  "StockAsAt": [
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Qty",
+      "type": "float"
+    },
+    {
+      "name": "Value",
+      "type": "float"
+    },
+    {
+      "name": "doc",
+      "type": "char"
+    }
+  ],
+  "cashhandle": [
+    {
+      "name": "ref",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "amount",
+      "type": "float"
+    },
+    {
+      "name": "method",
+      "type": "int"
+    },
+    {
+      "name": "cheque",
+      "type": "nvarchar"
+    },
+    {
+      "name": "realised",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "type",
+      "type": "smallint"
+    },
+    {
+      "name": "redate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "type1",
+      "type": "int"
+    },
+    {
+      "name": "doc",
+      "type": "char"
+    },
+    {
+      "name": "refund",
+      "type": "float"
+    },
+    {
+      "name": "bankCode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "RecNo",
+      "type": "nvarchar"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "ExpType",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Category",
+      "type": "nvarchar"
+    },
+    {
+      "name": "InvType",
+      "type": "int"
+    },
+    {
+      "name": "CashRec",
+      "type": "float"
+    },
+    {
+      "name": "Deposited",
+      "type": "int"
+    },
+    {
+      "name": "Depositedon",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "DocId",
+      "type": "numeric"
+    }
+  ],
+  "Bank": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Balance",
+      "type": "float"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "ShipmentOrderItems": [
+    {
+      "name": "OrderRef",
+      "type": "nchar"
+    },
+    {
+      "name": "ItemCode",
+      "type": "nchar"
+    }
+  ],
+  "ShipmentOrders": [
+    {
+      "name": "OrderRef",
+      "type": "nchar"
+    },
+    {
+      "name": "CreatedDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "OrderType",
+      "type": "nchar"
+    },
+    {
+      "name": "Id",
+      "type": "numeric"
+    }
+  ],
+  "CatalogTra": [
+    {
+      "name": "ID",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "CatId",
+      "type": "int"
+    },
+    {
+      "name": "CatRef",
+      "type": "int"
+    },
+    {
+      "name": "ReqQty1",
+      "type": "float"
+    },
+    {
+      "name": "ReqQty2",
+      "type": "float"
+    }
+  ],
+  "estimate": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "cuscode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    },
+    {
+      "name": "cusname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "regcus",
+      "type": "smallint"
+    },
+    {
+      "name": "remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Type",
+      "type": "int"
+    },
+    {
+      "name": "InsCom",
+      "type": "nchar"
+    }
+  ],
+  "Color": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "esttra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "int"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "group",
+      "type": "int"
+    },
+    {
+      "name": "FixCharges",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "Approved",
+      "type": "float"
+    },
+    {
+      "name": "OrgSel",
+      "type": "float"
+    }
+  ],
+  "InsuranceCompany": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "name",
+      "type": "nvarchar"
+    },
+    {
+      "name": "address",
+      "type": "nvarchar"
+    },
+    {
+      "name": "telephone",
+      "type": "nvarchar"
+    },
+    {
+      "name": "telephone1",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "Lable": [
+    {
+      "name": "CODE",
+      "type": "nvarchar"
+    },
+    {
+      "name": "PACKQTY",
+      "type": "float"
+    },
+    {
+      "name": "COST",
+      "type": "float"
+    },
+    {
+      "name": "SUPPCODE",
+      "type": "nchar"
+    },
+    {
+      "name": "GRNDATE",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "GRNRECAMOUNT",
+      "type": "float"
+    },
+    {
+      "name": "GRNDISC",
+      "type": "float"
+    }
+  ],
+  "BankDeposit": [
+    {
+      "name": "BankCode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "ChequeNo",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Amount",
+      "type": "float"
+    },
+    {
+      "name": "TYPE",
+      "type": "int"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    },
+    {
+      "name": "RealizedOn",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "CheqBankAcount",
+      "type": "nchar"
+    }
+  ],
+  "grentra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "grnqty",
+      "type": "float"
+    },
+    {
+      "name": "rate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "traqty",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    }
+  ],
+  "grn": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "supplier",
+      "type": "nvarchar"
+    },
+    {
+      "name": "paidby",
+      "type": "int"
+    },
+    {
+      "name": "invoice",
+      "type": "nvarchar"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    },
+    {
+      "name": "grnvalue",
+      "type": "float"
+    },
+    {
+      "name": "setvalue",
+      "type": "float"
+    },
+    {
+      "name": "returnvalue",
+      "type": "float"
+    },
+    {
+      "name": "MasterPO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "UserCode",
+      "type": "nchar"
+    }
+  ],
+  "grntra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "rate",
+      "type": "float"
+    },
+    {
+      "name": "tqty",
+      "type": "float"
+    },
+    {
+      "name": "TVAL",
+      "type": "float"
+    },
+    {
+      "name": "iqty",
+      "type": "float"
+    },
+    {
+      "name": "bqty",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "BackOrderTra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "BackOrder": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Customer",
+      "type": "char"
+    },
+    {
+      "name": "InvNo",
+      "type": "numeric"
+    }
+  ],
+  "Expiary": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "supplier",
+      "type": "nvarchar"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    },
+    {
+      "name": "expvalue",
+      "type": "float"
+    },
+    {
+      "name": "setvalue",
+      "type": "float"
+    },
+    {
+      "name": "returnvalue",
+      "type": "float"
+    }
+  ],
+  "ExpiaryTra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "cost",
+      "type": "float"
+    },
+    {
+      "name": "rate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "rqty",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "JobGroups": [
+    {
+      "name": "JG",
+      "type": "nchar"
+    },
+    {
+      "name": "DESCRPTION",
+      "type": "nchar"
+    },
+    {
+      "name": "CODE",
+      "type": "nchar"
+    },
+    {
+      "name": "QTY",
+      "type": "nchar"
+    },
+    {
+      "name": "DISCOUNT",
+      "type": "float"
+    },
+    {
+      "name": "TYPE",
+      "type": "float"
+    }
+  ],
+  "gtnSerialTrans": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Qty",
+      "type": "decimal"
+    },
+    {
+      "name": "QtyRtn",
+      "type": "decimal"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "POCus": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    },
+    {
+      "name": "MainPO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "POUpload",
+      "type": "int"
+    },
+    {
+      "name": "GRNRaised",
+      "type": "int"
+    },
+    {
+      "name": "Type",
+      "type": "char"
+    },
+    {
+      "name": "ShipmentRefNo",
+      "type": "char"
+    },
+    {
+      "name": "OrderDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "OrderWeek",
+      "type": "int"
+    }
+  ],
+  "POCusTra": [
+    {
+      "name": "MainPO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "CusPO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "CusCode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Qty",
+      "type": "float"
+    },
+    {
+      "name": "QtyIssued",
+      "type": "float"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    },
+    {
+      "name": "DateTr",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "QtyRec",
+      "type": "float"
+    },
+    {
+      "name": "QtyBckOrder",
+      "type": "float"
+    },
+    {
+      "name": "Completed",
+      "type": "int"
+    },
+    {
+      "name": "TINQty",
+      "type": "float"
+    },
+    {
+      "name": "TINumber",
+      "type": "nvarchar"
+    }
+  ],
+  "FreeIssueTra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "discount1",
+      "type": "float"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "smallint"
+    },
+    {
+      "name": "grnRate",
+      "type": "float"
+    },
+    {
+      "name": "return",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "couponNo",
+      "type": "float"
+    },
+    {
+      "name": "trdate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "ClaimRef",
+      "type": "char"
+    },
+    {
+      "name": "ClaimQty",
+      "type": "float"
+    }
+  ],
+  "FreeIssue": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "cuscode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "cusname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "paid",
+      "type": "float"
+    },
+    {
+      "name": "regcus",
+      "type": "smallint"
+    },
+    {
+      "name": "systemref",
+      "type": "nvarchar"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "paidby",
+      "type": "int"
+    },
+    {
+      "name": "user",
+      "type": "char"
+    },
+    {
+      "name": "jobsheet",
+      "type": "numeric"
+    },
+    {
+      "name": "Remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Type",
+      "type": "int"
+    }
+  ],
+  "JobTrans": [
+    {
+      "name": "JobNo",
+      "type": "numeric"
+    },
+    {
+      "name": "Code",
+      "type": "nchar"
+    },
+    {
+      "name": "EmplNo",
+      "type": "nchar"
+    },
+    {
+      "name": "Status",
+      "type": "int"
+    },
+    {
+      "name": "StatusDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Id",
+      "type": "numeric"
+    }
+  ],
+  "JobHeader": [
+    {
+      "name": "JobNo",
+      "type": "numeric"
+    },
+    {
+      "name": "Date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Name",
+      "type": "nchar"
+    },
+    {
+      "name": "Address",
+      "type": "nchar"
+    },
+    {
+      "name": "Telephone",
+      "type": "nchar"
+    },
+    {
+      "name": "Completed",
+      "type": "int"
+    },
+    {
+      "name": "CusCode",
+      "type": "nchar"
+    }
+  ],
+  "ItemSupplier": [
+    {
+      "name": "Code",
+      "type": "nchar"
+    },
+    {
+      "name": "SuppCode",
+      "type": "nchar"
+    }
+  ],
+  "gtntra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "discount1",
+      "type": "float"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "smallint"
+    },
+    {
+      "name": "grnRate",
+      "type": "float"
+    },
+    {
+      "name": "return",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "couponNo",
+      "type": "float"
+    },
+    {
+      "name": "trdate",
+      "type": "smalldatetime"
+    }
+  ],
+  "gtn": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "cuscode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "cusname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "paid",
+      "type": "float"
+    },
+    {
+      "name": "regcus",
+      "type": "smallint"
+    },
+    {
+      "name": "systemref",
+      "type": "nvarchar"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "paidby",
+      "type": "int"
+    },
+    {
+      "name": "user",
+      "type": "char"
+    }
+  ],
+  "NonMoving": [
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Qty",
+      "type": "float"
+    },
+    {
+      "name": "Value",
+      "type": "float"
+    },
+    {
+      "name": "doc",
+      "type": "char"
+    }
+  ],
+  "PaymentTypeGroup": [
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "paymentstype": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    },
+    {
+      "name": "Group",
+      "type": "nvarchar"
+    }
+  ],
+  "DamageTra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Cost",
+      "type": "float"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "Reference",
+      "type": "char"
+    },
+    {
+      "name": "ClaimRef",
+      "type": "char"
+    },
+    {
+      "name": "ClaimQty",
+      "type": "float"
+    },
+    {
+      "name": "ClaimDate",
+      "type": "datetime"
+    },
+    {
+      "name": "CreditNote",
+      "type": "nchar"
+    },
+    {
+      "name": "CreditAmount",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    }
+  ],
+  "Damage": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "Supcode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "user",
+      "type": "char"
+    },
+    {
+      "name": "time",
+      "type": "char"
+    },
+    {
+      "name": "Remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Type",
+      "type": "int"
+    }
+  ],
+  "invtraTmp": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "discount1",
+      "type": "float"
+    },
+    {
+      "name": "discount2Type",
+      "type": "int"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "smallint"
+    },
+    {
+      "name": "grnRate",
+      "type": "float"
+    },
+    {
+      "name": "return",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "couponNo",
+      "type": "char"
+    },
+    {
+      "name": "trdate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Rate",
+      "type": "float"
+    },
+    {
+      "name": "cusWaranty",
+      "type": "float"
+    },
+    {
+      "name": "Worker",
+      "type": "char"
+    },
+    {
+      "name": "Worker1",
+      "type": "char"
+    },
+    {
+      "name": "Worker2",
+      "type": "char"
+    },
+    {
+      "name": "WorkerAmt",
+      "type": "numeric"
+    },
+    {
+      "name": "WorkerAmt1",
+      "type": "numeric"
+    },
+    {
+      "name": "WorkerAmt2",
+      "type": "numeric"
+    },
+    {
+      "name": "EntryType",
+      "type": "int"
+    },
+    {
+      "name": "GroupCode",
+      "type": "nchar"
+    },
+    {
+      "name": "BOXNO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "RONO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "MACHINENO",
+      "type": "nvarchar"
+    },
+    {
+      "name": "TANKNO",
+      "type": "nvarchar"
+    }
+  ],
+  "invoiceTmp": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "cuscode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "meter",
+      "type": "float"
+    },
+    {
+      "name": "jobdone",
+      "type": "nvarchar"
+    },
+    {
+      "name": "jobdone1",
+      "type": "nvarchar"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "DiscountTotalBill",
+      "type": "float"
+    },
+    {
+      "name": "cusname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "regcus",
+      "type": "int"
+    },
+    {
+      "name": "paid",
+      "type": "float"
+    },
+    {
+      "name": "systemref",
+      "type": "nvarchar"
+    },
+    {
+      "name": "jobsheet",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "paidby",
+      "type": "int"
+    },
+    {
+      "name": "user",
+      "type": "char"
+    },
+    {
+      "name": "Remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SetDiscount",
+      "type": "float"
+    },
+    {
+      "name": "InvType",
+      "type": "int"
+    },
+    {
+      "name": "Computer",
+      "type": "nchar"
+    },
+    {
+      "name": "CashRec",
+      "type": "float"
+    },
+    {
+      "name": "PrintCopy",
+      "type": "int"
+    },
+    {
+      "name": "MasterPO",
+      "type": "char"
+    },
+    {
+      "name": "CusPO",
+      "type": "char"
+    },
+    {
+      "name": "InvMode",
+      "type": "int"
+    }
+  ],
+  "EmplJobAlloca": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "discount1",
+      "type": "float"
+    },
+    {
+      "name": "discount2Type",
+      "type": "int"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "smallint"
+    },
+    {
+      "name": "grnRate",
+      "type": "float"
+    },
+    {
+      "name": "return",
+      "type": "float"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "lock",
+      "type": "float"
+    },
+    {
+      "name": "couponNo",
+      "type": "char"
+    },
+    {
+      "name": "trdate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Rate",
+      "type": "float"
+    },
+    {
+      "name": "cusWaranty",
+      "type": "float"
+    },
+    {
+      "name": "Worker",
+      "type": "char"
+    },
+    {
+      "name": "WorkerAmt",
+      "type": "numeric"
+    }
+  ],
+  "PO": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "time",
+      "type": "nvarchar"
+    },
+    {
+      "name": "DateFrom",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "DateTo",
+      "type": "smalldatetime"
+    }
+  ],
+  "PoTra": [
+    {
+      "name": "no",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "supplier",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "Banks": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "byke": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "CashBalance": [
+    {
+      "name": "Balance",
+      "type": "float"
+    }
+  ],
+  "Catlog": [
+    {
+      "name": "CatlogDesc",
+      "type": "char"
+    },
+    {
+      "name": "Image",
+      "type": "char"
+    },
+    {
+      "name": "id",
+      "type": "numeric"
+    },
+    {
+      "name": "Picture",
+      "type": "image"
+    }
+  ],
+  "CheqPrint": [
+    {
+      "name": "Bank",
+      "type": "char"
+    },
+    {
+      "name": "Name",
+      "type": "nchar"
+    },
+    {
+      "name": "Description",
+      "type": "nchar"
+    },
+    {
+      "name": "CheqNo",
+      "type": "nchar"
+    },
+    {
+      "name": "Date",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Amount",
+      "type": "float"
+    },
+    {
+      "name": "TrDate",
+      "type": "smalldatetime"
+    },
+    {
+      "name": "Id",
+      "type": "numeric"
+    }
+  ],
+  "company": [
+    {
+      "name": "name",
+      "type": "nvarchar"
+    },
+    {
+      "name": "address",
+      "type": "nvarchar"
+    },
+    {
+      "name": "telephone",
+      "type": "nvarchar"
+    },
+    {
+      "name": "email",
+      "type": "nvarchar"
+    }
+  ],
+  "Control": [
+    {
+      "name": "ID",
+      "type": "nchar"
+    }
+  ],
+  "Discount": [
+    {
+      "name": "from",
+      "type": "float"
+    },
+    {
+      "name": "to",
+      "type": "float"
+    },
+    {
+      "name": "rate",
+      "type": "float"
+    },
+    {
+      "name": "type",
+      "type": "int"
+    },
+    {
+      "name": "type1",
+      "type": "int"
+    }
+  ],
+  "DiscountItems": [
+    {
+      "name": "CODE",
+      "type": "nvarchar"
+    },
+    {
+      "name": "QTY",
+      "type": "float"
+    },
+    {
+      "name": "QTY1",
+      "type": "float"
+    },
+    {
+      "name": "TYPE",
+      "type": "int"
+    },
+    {
+      "name": "DISCOUNT",
+      "type": "float"
+    }
+  ],
+  "DiscountPrice": [
+    {
+      "name": "PRICE",
+      "type": "float"
+    },
+    {
+      "name": "PRICE1",
+      "type": "float"
+    },
+    {
+      "name": "DISCOUNT",
+      "type": "float"
+    },
+    {
+      "name": "RoundValue",
+      "type": "float"
+    },
+    {
+      "name": "RoundDirection",
+      "type": "float"
+    }
+  ],
+  "DocNumber": [
+    {
+      "name": "DocId",
+      "type": "nchar"
+    },
+    {
+      "name": "DocNo",
+      "type": "numeric"
+    }
+  ],
+  "Generic": [
+    {
+      "name": "Code",
+      "type": "nchar"
+    },
+    {
+      "name": "Description",
+      "type": "nchar"
+    },
+    {
+      "name": "Id",
+      "type": "numeric"
+    }
+  ],
+  "GroupDetails": [
+    {
+      "name": "GroupCode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ItemCode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "rate",
+      "type": "float"
+    }
+  ],
+  "GroupTrans": [
+    {
+      "name": "no",
+      "type": "nvarchar"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "qty",
+      "type": "float"
+    },
+    {
+      "name": "SellingRate",
+      "type": "float"
+    },
+    {
+      "name": "discount",
+      "type": "float"
+    },
+    {
+      "name": "value",
+      "type": "float"
+    },
+    {
+      "name": "groupcode",
+      "type": "nvarchar"
+    },
+    {
+      "name": "no2",
+      "type": "smallint"
+    }
+  ],
+  "InterChange_Tmp": [
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "IntChange",
+      "type": "nvarchar"
+    },
+    {
+      "name": "Replace",
+      "type": "nvarchar"
+    }
+  ],
+  "InvoiceNotes": [
+    {
+      "name": "Remark",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "jobtype": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "location": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "LogTrans": [
+    {
+      "name": "User",
+      "type": "char"
+    },
+    {
+      "name": "LogDate",
+      "type": "datetime"
+    }
+  ],
+  "mainlocation": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    }
+  ],
+  "OrderType": [
+    {
+      "name": "OrdTypeCode",
+      "type": "nchar"
+    },
+    {
+      "name": "OrdTypeDesc",
+      "type": "nchar"
+    },
+    {
+      "name": "Id",
+      "type": "int"
+    }
+  ],
+  "PackSize": [
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "printers": [
+    {
+      "name": "Name",
+      "type": "char"
+    }
+  ],
+  "Route": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "Serial": [
+    {
+      "name": "Code",
+      "type": "nvarchar"
+    }
+  ],
+  "SerialNo": [
+    {
+      "name": "ID",
+      "type": "numeric"
+    },
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "SN",
+      "type": "nchar"
+    }
+  ],
+  "Setup": [
+    {
+      "name": "Value",
+      "type": "char"
+    },
+    {
+      "name": "desc",
+      "type": "char"
+    }
+  ],
+  "SubCatagory": [
+    {
+      "name": "code",
+      "type": "nvarchar"
+    },
+    {
+      "name": "description",
+      "type": "nvarchar"
+    },
+    {
+      "name": "discount",
+      "type": "int"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ],
+  "TblImport": [
+    {
+      "name": "tblname",
+      "type": "nvarchar"
+    },
+    {
+      "name": "fldname",
+      "type": "nvarchar"
+    }
+  ],
+  "User": [
+    {
+      "name": "user",
+      "type": "nvarchar"
+    },
+    {
+      "name": "password",
+      "type": "nvarchar"
+    },
+    {
+      "name": "type",
+      "type": "int"
+    },
+    {
+      "name": "ID",
+      "type": "numeric"
+    }
+  ]
+}
