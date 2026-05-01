@@ -275,7 +275,7 @@ const DashboardLayout = () => {
             menuKey="sales-and-services"
             children={[
               { to: '/dashboard/sales-services/customer-returns', icon: '↩️', label: 'Customer Returns' },
-              { to: '/dashboard/sales-services/estimate', icon: '📋', label: 'Estimate' },
+              { to: '/dashboard/sales-services/estimate', icon: '�', label: 'Estimate' },
               { to: '/dashboard/sales-services/expenses', icon: '💸', label: 'Expenses' },
               {
                 icon: '🎁',
@@ -288,22 +288,22 @@ const DashboardLayout = () => {
               },
               { to: '/dashboard/sales-services/invoice', icon: '🧾', label: 'Invoice' },
               { to: '/dashboard/sales-services/invoice-pos', icon: '🛒', label: 'Invoice - POS' },
-              { to: '/dashboard/sales-services/invoice-temporary', icon: '🗒️', label: 'Invoice Temporary' },
+              { to: '/dashboard/sales-services/invoice-temporary', icon: '�️', label: 'Invoice Temporary' },
               { to: '/dashboard/sales-services/job-allocation', icon: '🧰', label: 'Job Allocation' },
-              { to: '/dashboard/sales-services/labour-allocation', icon: '👷', label: 'Labour Allocation' },
+              { to: '/dashboard/sales-services/labour-allocation', icon: '�', label: 'Labour Allocation' },
               { to: '/dashboard/sales-services/product-catalog', icon: '📚', label: 'Product Catalog' },
               {
                 icon: '✅',
                 label: 'Settlements',
                 menuKey: 'sales-services-settlements',
                 children: [
-                  { to: '/dashboard/sales-services/settlements/cash', icon: '💵', label: 'Cash' },
-                  { to: '/dashboard/sales-services/settlements/credit', icon: '💳', label: 'Credit' },
+                  { to: '/dashboard/sales-services/settlements/cash', icon: '�', label: 'Cash' },
+                  { to: '/dashboard/sales-services/settlements/credit', icon: '�', label: 'Credit' },
                   { to: '/dashboard/sales-services/settlements/multiple', icon: '🧮', label: 'Multiple' },
                 ]
               },
               { to: '/dashboard/sales-services/warranty-card-information', icon: '💳', label: 'Warranty Card Information' },
-              { to: '/dashboard/sales-services/warranty-claim', icon: '📄', label: 'Warranty Claim' },
+              { to: '/dashboard/sales-services/warranty-claim', icon: '�', label: 'Warranty Claim' },
             ]}
           />
           {/* Top-level items removed per user request: Items, GRN, GTN, Free Issues, Shipments, Suppliers */}
@@ -323,32 +323,32 @@ const DashboardLayout = () => {
             menuKey="reports"
             children={[
               {
-                icon: '📦',
+                icon: '�',
                 label: 'Stock Reports',
                 menuKey: 'reports-stock-reports',
                 children: [
-                  { to: '/dashboard/reports/stock-reports/good-receive-note', icon: '📥', label: 'Good Receive Note' },
+                  { to: '/dashboard/reports/stock-reports/good-receive-note', icon: '�', label: 'Good Receive Note' },
                   { to: '/dashboard/reports/stock-reports/good-return-note', icon: '↩️', label: 'Good Return Note' },
                   {
-                    icon: '🚚',
+                    icon: '�',
                     label: 'Good Transfer Note',
                     menuKey: 'reports-stock-good-transfer-note',
                     children: [
                       { to: '/dashboard/reports/stock-reports/good-transfer-note/normal', icon: '📄', label: 'Normal' },
                       { to: '/dashboard/reports/stock-reports/good-transfer-note/full-summary', icon: '📊', label: 'Full Summary' },
-                      { to: '/dashboard/reports/stock-reports/good-transfer-note/customer-wise', icon: '👥', label: 'Customer Wise' },
+                      { to: '/dashboard/reports/stock-reports/good-transfer-note/customer-wise', icon: '�', label: 'Customer Wise' },
                     ]
                   },
                   {
-                    icon: '📊',
+                    icon: '�',
                     label: 'Closing Stock Reports',
                     menuKey: 'reports-stock-closing-stock',
                     children: [
-                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/category-wise', icon: '📂', label: 'Category Wise' },
-                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/category-wise-summary-location', icon: '📍', label: 'Category Wise Summary Location Wise' },
-                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/supplier-wise', icon: '🚚', label: 'Supplier Wise' },
+                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/category-wise', icon: '�', label: 'Category Wise' },
+                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/category-wise-summary-location', icon: '�', label: 'Category Wise Summary Location Wise' },
+                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/supplier-wise', icon: '�', label: 'Supplier Wise' },
                       { to: '/dashboard/reports/stock-reports/closing-stock-reports/all-stores', icon: '🏪', label: 'All Stores' },
-                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/given-date', icon: '📅', label: 'Given Date' },
+                      { to: '/dashboard/reports/stock-reports/closing-stock-reports/given-date', icon: '�', label: 'Given Date' },
                     ]
                   },
                   {
@@ -360,34 +360,110 @@ const DashboardLayout = () => {
                       { to: '/dashboard/reports/stock-reports/expiry/expiry-settlements', icon: '✅', label: 'Expiry Settlements' },
                     ]
                   },
-                  { to: '/dashboard/reports/stock-reports/non-moving-report', icon: '🐌', label: 'None Moving Report' },
+                  { to: '/dashboard/reports/stock-reports/non-moving-report', icon: '�', label: 'None Moving Report' },
                   {
                     icon: '🔁',
                     label: 'Re-Order Report',
                     menuKey: 'reports-stock-reorder',
                     children: [
-                      { to: '/dashboard/reports/stock-reports/re-order-report/code-wise', icon: '📝', label: 'Code Wise' },
-                      { to: '/dashboard/reports/stock-reports/re-order-report/category-wise', icon: '📂', label: 'Category Wise' },
+                      { to: '/dashboard/reports/stock-reports/re-order-report/code-wise', icon: '�', label: 'Code Wise' },
+                      { to: '/dashboard/reports/stock-reports/re-order-report/category-wise', icon: '�', label: 'Category Wise' },
                     ]
                   },
                   { to: '/dashboard/reports/stock-reports/stock-adjustment', icon: '⚖️', label: 'Stock Adjustment' },
                   { to: '/dashboard/reports/stock-reports/stock-adjustment-not-taken', icon: '❗', label: 'Stock Adjustment Not Taken' },
-                  { to: '/dashboard/reports/stock-reports/bin-card', icon: '🗂️', label: 'Bin Card' },
+                  { to: '/dashboard/reports/stock-reports/bin-card', icon: '�️', label: 'Bin Card' },
                   {
-                    icon: '📦',
+                    icon: '�',
                     label: 'Supplier Wise Purchase',
                     menuKey: 'reports-stock-supplier-wise',
                     children: [
-                      { to: '/dashboard/reports/stock-reports/supplier-wise-purchase/item-wise', icon: '📦', label: 'Item Wise' },
+                      { to: '/dashboard/reports/stock-reports/supplier-wise-purchase/item-wise', icon: '�', label: 'Item Wise' },
                       { to: '/dashboard/reports/stock-reports/supplier-wise-purchase/grn-wise', icon: '📥', label: 'G.R.N Wise' },
                     ]
                   },
-                  { to: '/dashboard/reports/stock-reports/damage-claims', icon: '💥', label: 'Damage Claims' },
+                  { to: '/dashboard/reports/stock-reports/damage-claims', icon: '�', label: 'Damage Claims' },
                   { to: '/dashboard/reports/stock-reports/purchases-and-sales', icon: '🧾', label: 'Purchases and Sales' },
                 ]
               },
-              { to: '/dashboard/reports/sales-and-services', icon: '🧾', label: 'Sales and Services' },
-              { to: '/dashboard/reports/accounting-reports', icon: '📚', label: 'Accounting Reports' },
+              {
+                icon: '🧾',
+                label: 'Sales and Services',
+                menuKey: 'reports-sales-and-services',
+                children: [
+                  { to: '/dashboard/reports/sales-and-services/invoice', icon: '🧾', label: 'Invoice' },
+                  { to: '/dashboard/reports/sales-and-services/estimate', icon: '📋', label: 'Estimate' },
+                  { to: '/dashboard/reports/sales-and-services/daily-sales-analysis', icon: '📈', label: 'Daily Sales Analysis' },
+                  { to: '/dashboard/reports/sales-and-services/settlements-details', icon: '✅', label: 'Settlements Details' },
+                  { to: '/dashboard/reports/sales-and-services/job-card', icon: '🧾', label: 'Job Card' },
+                  { to: '/dashboard/reports/sales-and-services/servicing-summary', icon: '🔧', label: 'Servicing Summary' },
+                  { to: '/dashboard/reports/sales-and-services/returns-report', icon: '↩️', label: 'Returns Report' },
+                  { to: '/dashboard/reports/sales-and-services/discount', icon: '💸', label: 'Discount' },
+                  { to: '/dashboard/reports/sales-and-services/top-selling-items', icon: '🔥', label: 'Top Selling Items Report' },
+                  { to: '/dashboard/reports/sales-and-services/free-service-details', icon: '🎁', label: 'Free Service Details Report' },
+                  { to: '/dashboard/reports/sales-and-services/warranty-details', icon: '🛡️', label: 'Warranty Details Report' },
+                  { to: '/dashboard/reports/sales-and-services/worker-wise-service', icon: '👷', label: 'Worker wise Service' },
+                  { to: '/dashboard/reports/sales-and-services/free-issues', icon: '🎁', label: 'Free Issues' },
+                  { to: '/dashboard/reports/sales-and-services/back-order-summary', icon: '📦', label: 'Back Order Summary' },
+                  { to: '/dashboard/reports/sales-and-services/not-purchased-customer-report', icon: '❓', label: 'Not Purchased Customer Report' },
+                  { to: '/dashboard/reports/sales-and-services/customer-returns', icon: '↩️', label: 'Customer Returns' },
+                ]
+              },
+                  {
+                    icon: '📚',
+                    label: 'Accounting Reports',
+                    menuKey: 'reports-accounting-reports',
+                    children: [
+                      {
+                        icon: '🧾',
+                        label: 'Cheque Details Settlements',
+                        menuKey: 'reports-accounting-cheque-details',
+                        children: [
+                          { to: '/dashboard/reports/accounting-reports/cheque-details-settlements/details', icon: '📄', label: 'Details' },
+                          { to: '/dashboard/reports/accounting-reports/cheque-details-settlements/summary', icon: '📊', label: 'Summary' },
+                        ]
+                      },
+                      { to: '/dashboard/reports/accounting-reports/cash-refund-report', icon: '💵', label: 'Cash Refund Report' },
+                      { to: '/dashboard/reports/accounting-reports/daily-cash-flow-report', icon: '📈', label: 'Daily Cash Flow Report' },
+                      { to: '/dashboard/reports/accounting-reports/daily-payments-report', icon: '💳', label: 'Daily Payments Report' },
+                      { to: '/dashboard/reports/accounting-reports/dated-cheque-payments', icon: '📅', label: 'Dated Cheque Report - Payments' },
+                      { to: '/dashboard/reports/accounting-reports/dated-cheque-settlement', icon: '📅', label: 'Dated Cheque Report - Settlement' },
+                      {
+                        icon: '👥',
+                        label: 'Debtor Details Report',
+                        menuKey: 'reports-accounting-debtor-details',
+                        children: [
+                          { to: '/dashboard/reports/accounting-reports/debtor-details-report/all', icon: '📄', label: 'All' },
+                          { to: '/dashboard/reports/accounting-reports/debtor-details-report/category-wise', icon: '📂', label: 'Category Wise' },
+                          { to: '/dashboard/reports/accounting-reports/debtor-details-report/given-date', icon: '📅', label: 'Given Date' },
+                          { to: '/dashboard/reports/accounting-reports/debtor-details-report/with-settlements', icon: '✅', label: 'With Settlements' },
+                        ]
+                      },
+                      { to: '/dashboard/reports/accounting-reports/cash-balance-sheet', icon: '📊', label: 'Cash Balance Sheet' },
+                      {
+                        icon: '📌',
+                        label: 'Creditor Report',
+                        menuKey: 'reports-accounting-creditor-report',
+                        children: [
+                          { to: '/dashboard/reports/accounting-reports/creditor-report/with-settlement', icon: '🧾', label: 'Creditor Details - With Settlement' },
+                          { to: '/dashboard/reports/accounting-reports/creditor-report/not-settled-summary', icon: '⚠️', label: 'Creditor - Not Settled - Summary' },
+                        ]
+                      },
+                      {
+                        icon: '🏦',
+                        label: 'Bank Deposit',
+                        menuKey: 'reports-accounting-bank-deposit',
+                        children: [
+                          { to: '/dashboard/reports/accounting-reports/bank-deposit/cheque', icon: '🧾', label: 'Bank Deposit - Cheque' },
+                          { to: '/dashboard/reports/accounting-reports/bank-deposit/cash', icon: '💵', label: 'Bank Deposit - Cash' },
+                        ]
+                      },
+                      { to: '/dashboard/reports/accounting-reports/collection-details', icon: '📥', label: 'Collection Details' },
+                      { to: '/dashboard/reports/accounting-reports/daily-transactions', icon: '🗓️', label: 'Daily Transactions' },
+                      { to: '/dashboard/reports/accounting-reports/bank-account', icon: '🏦', label: 'Bank Account' },
+                      { to: '/dashboard/reports/accounting-reports/profit-and-loss-account', icon: '📈', label: 'Profit and Loss Account' },
+                    ]
+                  },
             ]}
           />
 

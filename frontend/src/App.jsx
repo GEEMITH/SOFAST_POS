@@ -98,6 +98,31 @@ import SettlementsMultiple from './pages/SalesAndServices/SettlementsMultiple';
 import StockReports from './pages/Reports/StockReports';
 import SalesAndServicesReports from './pages/Reports/SalesAndServicesReports';
 import AccountingReports from './pages/Reports/AccountingReports';
+// Accounting Reports subpages
+import ChequeDetailsSettlements from './pages/Reports/AccountingReports/ChequeDetailsSettlements';
+import ChequeDetailsSettlementsDetails from './pages/Reports/AccountingReports/ChequeDetailsSettlementsDetails';
+import ChequeDetailsSettlementsSummary from './pages/Reports/AccountingReports/ChequeDetailsSettlementsSummary';
+import CashRefundReport from './pages/Reports/AccountingReports/CashRefundReport';
+import DailyCashFlowReport from './pages/Reports/AccountingReports/DailyCashFlowReport';
+import DailyPaymentsReport from './pages/Reports/AccountingReports/DailyPaymentsReport';
+import DatedChequePayments from './pages/Reports/AccountingReports/DatedChequePayments';
+import DatedChequeSettlement from './pages/Reports/AccountingReports/DatedChequeSettlement';
+import DebtorDetailsReport from './pages/Reports/AccountingReports/DebtorDetailsReport';
+import CashBalanceSheet from './pages/Reports/AccountingReports/CashBalanceSheet';
+import CreditorReport from './pages/Reports/AccountingReports/CreditorReport';
+import BankDeposit from './pages/Reports/AccountingReports/BankDeposit';
+import DebtorAll from './pages/Reports/AccountingReports/DebtorAll';
+import DebtorCategoryWise from './pages/Reports/AccountingReports/DebtorCategoryWise';
+import DebtorGivenDate from './pages/Reports/AccountingReports/DebtorGivenDate';
+import DebtorWithSettlements from './pages/Reports/AccountingReports/DebtorWithSettlements';
+import CreditorWithSettlement from './pages/Reports/AccountingReports/CreditorWithSettlement';
+import CreditorNotSettledSummary from './pages/Reports/AccountingReports/CreditorNotSettledSummary';
+import BankDepositCheque from './pages/Reports/AccountingReports/BankDepositCheque';
+import BankDepositCash from './pages/Reports/AccountingReports/BankDepositCash';
+import CollectionDetails from './pages/Reports/AccountingReports/CollectionDetails';
+import DailyTransactions from './pages/Reports/AccountingReports/DailyTransactions';
+import BankAccountReport from './pages/Reports/AccountingReports/BankAccountReport';
+import ProfitAndLossAccount from './pages/Reports/AccountingReports/ProfitAndLossAccount';
 // Stock Reports subpages
 import GoodReceiveNote from './pages/Reports/StockReports/GoodReceiveNote';
 import GoodReturnNote from './pages/Reports/StockReports/GoodReturnNote';
@@ -145,6 +170,24 @@ import NewUser from './pages/Administration/NewUser';
 import SQLCommand from './pages/Administration/SQLCommand';
 import UserRights from './pages/Administration/UserRights';
 import './index.css';
+
+// Sales & Services report subpages (imported with Reports prefix to avoid name collisions)
+import ReportsInvoice from './pages/Reports/SalesAndServices/Invoice';
+import ReportsEstimate from './pages/Reports/SalesAndServices/Estimate';
+import ReportsDailySalesAnalysis from './pages/Reports/SalesAndServices/DailySalesAnalysis';
+import ReportsSettlementsDetails from './pages/Reports/SalesAndServices/SettlementsDetails';
+import ReportsJobCard from './pages/Reports/SalesAndServices/JobCard';
+import ReportsServicingSummary from './pages/Reports/SalesAndServices/ServicingSummary';
+import ReportsReturnsReport from './pages/Reports/SalesAndServices/ReturnsReport';
+import ReportsDiscount from './pages/Reports/SalesAndServices/Discount';
+import ReportsTopSellingItems from './pages/Reports/SalesAndServices/TopSellingItems';
+import ReportsFreeServiceDetails from './pages/Reports/SalesAndServices/FreeServiceDetails';
+import ReportsWarrantyDetails from './pages/Reports/SalesAndServices/WarrantyDetails';
+import ReportsWorkerWiseService from './pages/Reports/SalesAndServices/WorkerWiseService';
+import ReportsFreeIssuesReport from './pages/Reports/SalesAndServices/FreeIssuesReport';
+import ReportsBackOrderSummary from './pages/Reports/SalesAndServices/BackOrderSummary';
+import ReportsNotPurchasedCustomerReport from './pages/Reports/SalesAndServices/NotPurchasedCustomerReport';
+import ReportsCustomerReturns from './pages/Reports/SalesAndServices/CustomerReturns';
 
 function LoginScreen() {
   const [username, setUsername] = useState('');
@@ -322,7 +365,48 @@ function App() {
           <Route path="reports/stock-reports/damage-claims" element={<DamageClaims />} />
           <Route path="reports/stock-reports/purchases-and-sales" element={<PurchasesAndSales />} />
           <Route path="reports/sales-and-services" element={<SalesAndServicesReports />} />
+          <Route path="reports/sales-and-services/invoice" element={<ReportsInvoice />} />
+          <Route path="reports/sales-and-services/estimate" element={<ReportsEstimate />} />
+          <Route path="reports/sales-and-services/daily-sales-analysis" element={<ReportsDailySalesAnalysis />} />
+          <Route path="reports/sales-and-services/settlements-details" element={<ReportsSettlementsDetails />} />
+          <Route path="reports/sales-and-services/job-card" element={<ReportsJobCard />} />
+          <Route path="reports/sales-and-services/servicing-summary" element={<ReportsServicingSummary />} />
+          <Route path="reports/sales-and-services/returns-report" element={<ReportsReturnsReport />} />
+          <Route path="reports/sales-and-services/discount" element={<ReportsDiscount />} />
+          <Route path="reports/sales-and-services/top-selling-items" element={<ReportsTopSellingItems />} />
+          <Route path="reports/sales-and-services/free-service-details" element={<ReportsFreeServiceDetails />} />
+          <Route path="reports/sales-and-services/warranty-details" element={<ReportsWarrantyDetails />} />
+          <Route path="reports/sales-and-services/worker-wise-service" element={<ReportsWorkerWiseService />} />
+          <Route path="reports/sales-and-services/free-issues" element={<ReportsFreeIssuesReport />} />
+          <Route path="reports/sales-and-services/back-order-summary" element={<ReportsBackOrderSummary />} />
+          <Route path="reports/sales-and-services/not-purchased-customer-report" element={<ReportsNotPurchasedCustomerReport />} />
+          <Route path="reports/sales-and-services/customer-returns" element={<ReportsCustomerReturns />} />
+          <Route path="reports/sales-and-services" element={<SalesAndServicesReports />} />
           <Route path="reports/accounting-reports" element={<AccountingReports />} />
+          <Route path="reports/accounting-reports/cheque-details-settlements" element={<ChequeDetailsSettlements />} />
+          <Route path="reports/accounting-reports/cheque-details-settlements/details" element={<ChequeDetailsSettlementsDetails />} />
+          <Route path="reports/accounting-reports/cheque-details-settlements/summary" element={<ChequeDetailsSettlementsSummary />} />
+          <Route path="reports/accounting-reports/cash-refund-report" element={<CashRefundReport />} />
+          <Route path="reports/accounting-reports/daily-cash-flow-report" element={<DailyCashFlowReport />} />
+          <Route path="reports/accounting-reports/daily-payments-report" element={<DailyPaymentsReport />} />
+          <Route path="reports/accounting-reports/dated-cheque-payments" element={<DatedChequePayments />} />
+          <Route path="reports/accounting-reports/dated-cheque-settlement" element={<DatedChequeSettlement />} />
+          <Route path="reports/accounting-reports/debtor-details-report" element={<DebtorDetailsReport />} />
+          <Route path="reports/accounting-reports/debtor-details-report/all" element={<DebtorAll />} />
+          <Route path="reports/accounting-reports/debtor-details-report/category-wise" element={<DebtorCategoryWise />} />
+          <Route path="reports/accounting-reports/debtor-details-report/given-date" element={<DebtorGivenDate />} />
+          <Route path="reports/accounting-reports/debtor-details-report/with-settlements" element={<DebtorWithSettlements />} />
+          <Route path="reports/accounting-reports/cash-balance-sheet" element={<CashBalanceSheet />} />
+          <Route path="reports/accounting-reports/creditor-report" element={<CreditorReport />} />
+          <Route path="reports/accounting-reports/creditor-report/with-settlement" element={<CreditorWithSettlement />} />
+          <Route path="reports/accounting-reports/creditor-report/not-settled-summary" element={<CreditorNotSettledSummary />} />
+          <Route path="reports/accounting-reports/bank-deposit" element={<BankDeposit />} />
+          <Route path="reports/accounting-reports/bank-deposit/cheque" element={<BankDepositCheque />} />
+          <Route path="reports/accounting-reports/bank-deposit/cash" element={<BankDepositCash />} />
+          <Route path="reports/accounting-reports/collection-details" element={<CollectionDetails />} />
+          <Route path="reports/accounting-reports/daily-transactions" element={<DailyTransactions />} />
+          <Route path="reports/accounting-reports/bank-account" element={<BankAccountReport />} />
+          <Route path="reports/accounting-reports/profit-and-loss-account" element={<ProfitAndLossAccount />} />
           <Route path="master-files/supplier-master" element={<SupplierMasterFile />} />
           <Route path="master-files/update-prices" element={<UpdatePrices />} />
           
