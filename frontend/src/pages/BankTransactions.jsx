@@ -20,7 +20,7 @@ const BankTransactions = () => {
     try {
       const [depRes, bankRes] = await Promise.all([
         axios.get(`${API_URL}/api/bank-deposits`),
-        axios.get(`${API_URL}/api/banks`)
+        axios.get(`${API_URL}/api/bank-accounts`)
       ]);
       setDeposits(depRes.data);
       setBanks(bankRes.data);

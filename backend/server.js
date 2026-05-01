@@ -31,6 +31,8 @@ const configRoutes = require('./routes/configRoutes');
 const searchRoutes = require('./routes/searchRoutes');
 const shipmentRoutes = require('./routes/shipmentRoutes');
 const jobRoutes = require('./routes/jobRoutes');
+const invoiceNoteRoutes = require('./routes/invoiceNoteRoutes');
+const bankAccountRoutes = require('./routes/bankAccountRoutes');
 
 // API Endpoints
 app.use('/api/auth', authRoutes);
@@ -53,6 +55,8 @@ app.use('/api/config', configRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/shipments', shipmentRoutes);
 app.use('/api/jobs', jobRoutes);
+app.use('/api/invoice-notes', invoiceNoteRoutes);
+app.use('/api/bank-accounts', bankAccountRoutes);
 
 // Master Data Routes (Generic)
 const masterRoutes = require('./routes/masterRoutes');
@@ -66,6 +70,8 @@ app.use('/api/models', masterRoutes);
 app.use('/api/service-limits', masterRoutes);
 app.use('/api/locations', masterRoutes);
 app.use('/api/banks', masterRoutes);
+app.use('/api/payment-types', masterRoutes);
+app.use('/api/payment-type-groups', masterRoutes);
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

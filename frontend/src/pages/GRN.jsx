@@ -8,12 +8,25 @@ const GRN = () => {
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [showBulkForm, setShowBulkForm] = useState(false);
-  const [formData, setFormData] = useState({ supplierCode: '', supplierInvoiceNo: '', itemCode: '', quantity: 1, unitPrice: 0, paidBy: 1 });
+  const [formData, setFormData] = useState({
+    supplierCode: '',
+    supplierInvoiceNo: '',
+    masterPO: '',
+    userCode: '',
+    paidBy: 1,
+    date: '',
+    time: '',
+    setValue: 0,
+    returnValue: 0,
+    lineItems: [
+      { itemCode: '', description: '', quantity: 1, unitPrice: 0, discount: 0, locationCode: 'MAIN' }
+    ]
+  });
   const [bulkData, setBulkData] = useState([]);
 
   const fetchGrns = async () => {
     try {
-      const { data } = await axios.get(`${API_URL}/api/grns`);
+      const { data } = await axios.get(`${API_URL}/api/grns/head`);
       setGrns(data);
       setLoading(false);
     } catch (error) {
@@ -60,28 +73,71 @@ const GRN = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const lineItem = {
-        itemCode: formData.itemCode,
-        description: 'Direct Entry Item',
-        quantity: formData.quantity,
-        unitPrice: formData.unitPrice,
-        total: formData.quantity * formData.unitPrice
-      };
+      const normalizedLines = formData.lineItems.map((line) => ({
+        itemCode: line.itemCode,
+        description: line.description,
+        quantity: Number(line.quantity || 0),
+        unitPrice: Number(line.unitPrice || 0),
+        discount: Number(line.discount || 0),
+        locationCode: line.locationCode || 'MAIN',
+        value: Number(line.quantity || 0) * Number(line.unitPrice || 0)
+      }));
+
+      const grnValue = normalizedLines.reduce((sum, line) => sum + (line.value || 0), 0);
       
       await axios.post(`${API_URL}/api/grns`, {
         supplierCode: formData.supplierCode,
         supplierInvoiceNo: formData.supplierInvoiceNo,
-        lineItems: [lineItem],
-        grnValue: formData.quantity * formData.unitPrice,
-        paidBy: formData.paidBy
+        masterPO: formData.masterPO,
+        userCode: formData.userCode,
+        paidBy: formData.paidBy,
+        date: formData.date || undefined,
+        time: formData.time,
+        setValue: Number(formData.setValue || 0),
+        returnValue: Number(formData.returnValue || 0),
+        lineItems: normalizedLines,
+        grnValue
       });
       
       setShowForm(false);
+      setFormData({
+        supplierCode: '',
+        supplierInvoiceNo: '',
+        masterPO: '',
+        userCode: '',
+        paidBy: 1,
+        date: '',
+        time: '',
+        setValue: 0,
+        returnValue: 0,
+        lineItems: [
+          { itemCode: '', description: '', quantity: 1, unitPrice: 0, discount: 0, locationCode: 'MAIN' }
+        ]
+      });
       fetchGrns();
     } catch (error) {
       console.error(error);
       alert('Failed to save GRN');
     }
+  };
+
+  const addLineItem = () => {
+    setFormData({
+      ...formData,
+      lineItems: [...formData.lineItems, { itemCode: '', description: '', quantity: 1, unitPrice: 0, discount: 0, locationCode: 'MAIN' }]
+    });
+  };
+
+  const removeLineItem = (index) => {
+    const updated = [...formData.lineItems];
+    updated.splice(index, 1);
+    setFormData({ ...formData, lineItems: updated });
+  };
+
+  const updateLineItem = (index, field, value) => {
+    const updated = [...formData.lineItems];
+    updated[index][field] = value;
+    setFormData({ ...formData, lineItems: updated });
   };
 
   return (
@@ -121,16 +177,43 @@ const GRN = () => {
       {showForm && (
         <div className="glass-panel animate-fade-in" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
           <form onSubmit={handleSubmit}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
               <input type="text" className="input-field" placeholder="Supplier Code" value={formData.supplierCode} onChange={e => setFormData({...formData, supplierCode: e.target.value})} required />
               <input type="text" className="input-field" placeholder="Supplier Invoice No" value={formData.supplierInvoiceNo} onChange={e => setFormData({...formData, supplierInvoiceNo: e.target.value})} />
-              <input type="text" className="input-field" placeholder="Item Code" value={formData.itemCode} onChange={e => setFormData({...formData, itemCode: e.target.value})} required />
-              <input type="number" className="input-field" placeholder="Quantity" value={formData.quantity} onChange={e => setFormData({...formData, quantity: Number(e.target.value)})} />
-              <input type="number" className="input-field" placeholder="Unit Price" value={formData.unitPrice} onChange={e => setFormData({...formData, unitPrice: Number(e.target.value)})} />
+              <input type="text" className="input-field" placeholder="Master PO" value={formData.masterPO} onChange={e => setFormData({...formData, masterPO: e.target.value})} />
+              <input type="text" className="input-field" placeholder="User Code" value={formData.userCode} onChange={e => setFormData({...formData, userCode: e.target.value})} />
+              <input type="date" className="input-field" value={formData.date} onChange={e => setFormData({...formData, date: e.target.value})} />
+              <input type="text" className="input-field" placeholder="Time" value={formData.time} onChange={e => setFormData({...formData, time: e.target.value})} />
+              <input type="number" className="input-field" placeholder="Set Value" value={formData.setValue} onChange={e => setFormData({...formData, setValue: Number(e.target.value)})} />
+              <input type="number" className="input-field" placeholder="Return Value" value={formData.returnValue} onChange={e => setFormData({...formData, returnValue: Number(e.target.value)})} />
               <select className="input-field" value={formData.paidBy} onChange={e => setFormData({...formData, paidBy: Number(e.target.value)})}>
                 <option value={1}>Cash</option>
                 <option value={0}>Credit</option>
               </select>
+            </div>
+
+            <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '1rem', marginBottom: '1rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                <h4 style={{ margin: 0 }}>GRN Line Items</h4>
+                <button type="button" className="btn btn-secondary" onClick={addLineItem}>+ Add Line</button>
+              </div>
+              {formData.lineItems.map((line, idx) => (
+                <div key={idx} className="glass-panel" style={{ padding: '1rem', marginBottom: '0.75rem', background: 'rgba(255,255,255,0.02)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '0.75rem' }}>
+                    <input type="text" className="input-field" placeholder="Item Code" value={line.itemCode} onChange={e => updateLineItem(idx, 'itemCode', e.target.value)} required />
+                    <input type="text" className="input-field" placeholder="Description" value={line.description} onChange={e => updateLineItem(idx, 'description', e.target.value)} />
+                    <input type="number" className="input-field" placeholder="Qty" value={line.quantity} onChange={e => updateLineItem(idx, 'quantity', Number(e.target.value))} />
+                    <input type="number" className="input-field" placeholder="Rate" value={line.unitPrice} onChange={e => updateLineItem(idx, 'unitPrice', Number(e.target.value))} />
+                    <input type="number" className="input-field" placeholder="Discount" value={line.discount} onChange={e => updateLineItem(idx, 'discount', Number(e.target.value))} />
+                    <input type="text" className="input-field" placeholder="Location" value={line.locationCode} onChange={e => updateLineItem(idx, 'locationCode', e.target.value)} />
+                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                      <button type="button" className="btn btn-secondary" style={{ width: '100%', color: 'var(--danger)', borderColor: 'var(--danger)' }} onClick={() => removeLineItem(idx)}>
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
             <button type="submit" className="btn btn-primary" style={{ marginTop: '1rem' }}>Post GRN</button>
           </form>
@@ -148,19 +231,17 @@ const GRN = () => {
                 <th>Inv No</th>
                 <th>Paid By</th>
                 <th>Value</th>
-                <th>Status</th>
               </tr>
             </thead>
             <tbody>
               {grns.map(g => (
-                <tr key={g._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                  <td style={{ padding: '1rem 0' }}>{g.grnNumber}</td>
-                  <td>{new Date(g.date).toLocaleDateString()}</td>
-                  <td>{g.supplierCode}</td>
-                  <td>{g.supplierInvoiceNo || '-'}</td>
-                  <td>{g.paidBy === 1 ? 'Cash' : 'Credit'}</td>
-                  <td>Rs. {g.grnValue.toLocaleString()}</td>
-                  <td><span className="badge" style={{ background: 'var(--success)' }}>{g.isPosted ? 'Posted' : 'Draft'}</span></td>
+                <tr key={`${g.grn}-${g.invoice || ''}`} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                  <td style={{ padding: '1rem 0' }}>{g.grn}</td>
+                  <td>{g.date ? new Date(g.date).toLocaleDateString() : ''}</td>
+                  <td>{g.name || g.supplier}</td>
+                  <td>{g.invoice || '-'}</td>
+                  <td>{Number(g.paidby) === 1 ? 'Cash' : 'Credit'}</td>
+                  <td>Rs. {Number(g.grnvalue || 0).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>

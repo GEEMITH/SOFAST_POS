@@ -13,6 +13,9 @@ const Model = require('../models/Model');
 const ServiceLimit = require('../models/ServiceLimit');
 const Location = require('../models/Location');
 const Bank = require('../models/Bank');
+const Banks = require('../models/Banks');
+const PaymentType = require('../models/PaymentType');
+const PaymentTypeGroup = require('../models/PaymentTypeGroup');
 
 // Model Map for generic routing
 const modelMap = {
@@ -25,7 +28,9 @@ const modelMap = {
   '/api/models': Model,
   '/api/service-limits': ServiceLimit,
   '/api/locations': Location,
-  '/api/banks': Bank
+  '/api/banks': Banks,
+  '/api/payment-types': PaymentType,
+  '/api/payment-type-groups': PaymentTypeGroup
 };
 
 // Middleware to attach the correct model based on base URL

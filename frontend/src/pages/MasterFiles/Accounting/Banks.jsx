@@ -6,6 +6,7 @@ const Banks = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [formData, setFormData] = useState({ code: '', description: '' });
 
   useEffect(() => {
     fetchData();
@@ -23,6 +24,26 @@ const Banks = () => {
     }
   };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(`${API_URL}/api/banks`, formData);
+      setFormData({ code: '', description: '' });
+      fetchData();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`${API_URL}/api/banks/${id}`);
+      fetchData();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
   if (loading) return <div className="page-content">Loading...</div>;
   if (error) return <div className="page-content">Error: {error}</div>;
 
@@ -32,8 +53,49 @@ const Banks = () => {
         <h1>Banks</h1>
         <p>Manage bank master data</p>
       </div>
-      <div className="glass-panel" style={{ padding: '2rem' }}>
-        <p>Total Banks: {data.length}</p>
+      <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '1rem' }}>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Code"
+            value={formData.code}
+            onChange={(e) => setFormData({ ...formData, code: e.target.value })}
+            required
+          />
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Description"
+            value={formData.description}
+            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            required
+          />
+          <button type="submit" className="btn btn-primary">Add Bank</button>
+        </form>
+      </div>
+
+      <div className="glass-panel" style={{ padding: '1.5rem' }}>
+        <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <th style={{ padding: '1rem 0' }}>Code</th>
+              <th>Description</th>
+              <th style={{ width: '120px' }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((item) => (
+              <tr key={item._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                <td style={{ padding: '1rem 0' }}>{item.code}</td>
+                <td>{item.description}</td>
+                <td>
+                  <button className="btn btn-secondary" onClick={() => handleDelete(item._id)}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

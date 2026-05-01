@@ -16,15 +16,19 @@ const itemSchema = new mongoose.Schema({
   genCode: String, // from SQL 'gencode'
   suppCode: String, // from SQL 'suppcode'
   bikeNames: [String], // from 'bikename' to 'bikename3'
+  note: String,
   
   // Categorization
   category: String,
   subCategory: String,
+  subcatagory: String,
   productGroup: Number, // Changed to Number to match numeric(18,0)
   productLine: String,
   catId: Number,
   catRef: Number,
   itmType: { type: String, enum: ['stock', 'service', 'other'], default: 'stock' },
+  itmTypeCode: Number,
+  type: Number,
   brand: String,
   generic: String,
   interchange: String, // SQL 'IntChange'
@@ -32,9 +36,11 @@ const itemSchema = new mongoose.Schema({
   
   // Pricing
   sellingPrice: { type: Number, required: true },
+  selling: Number,
   sellingPrice1: Number,
   sellingPrice2: Number,
   oldPrice: Number,
+  discount: Number,
   averageCost: { type: Number, default: 0 },
   lastGrnPrice: { type: Number, default: 0 },
   lastGrnNo: Number,
@@ -47,10 +53,23 @@ const itemSchema = new mongoose.Schema({
   mpCost: Number, // Master Pack Cost
   
   // Stock Tracking
+  quantity: { type: Number, default: 0 },
+  value: { type: Number, default: 0 },
+  location: String,
+  loc1qty: Number,
+  loc2qty: Number,
+  loc3qty: Number,
+  loc1val: Number,
+  loc2val: Number,
+  loc3val: Number,
+  loc1loc: String,
+  loc2loc: String,
+  loc3loc: String,
   locations: [locationStockSchema],
   
   // Reorder & Constraints
   reorderLevel: { type: Number, default: 0 },
+  reorder: Number,
   reorderQuantity: { type: Number, default: 0 },
   maxQuantity: { type: Number, default: 0 },
   reqQty1: Number,
@@ -67,13 +86,16 @@ const itemSchema = new mongoose.Schema({
   roundOffDirection: { type: String, enum: ['up', 'down', 'nearest', 'none'], default: 'none' },
   roundDirection: Number, // SQL 'RoundDirection'
   roundOffValue: Number,
+  roundOff: Number,
   roundOffApply: Number,
+  discountRs: Number,
   incentiveAmount: { type: Number, default: 0 },
   freeIssueQty: { type: Number, default: 0 },
   packSize: String, // String to match nvarchar(10)
   masterPack: Number, // SQL 'MasterPack'
   masterPackQty: { type: Number, default: 1 },
   status: { type: String, enum: ['A', 'Y', 'N'], default: 'A' },
+  status1: String,
   
   // Tracking & Flags
   altLoc: String,

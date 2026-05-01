@@ -17,19 +17,34 @@ const Customers = () => {
     category: 'Retail',
     address: '',
     vatNumber: '',
+    vatNo: '',
     meter1: 0,
     serviceDate1: '',
     accNo: '',
     rep: '',
+    salesRep: '',
     cusGtn: 0,
     isBadDebtor: false,
+    badDebtorNote: '',
     route: '',
     creditPeriod: 0,
     targetAmount: 0,
     use2Price: 0,
     loyaltyId: '',
     dob: '',
+    datePurchased: '',
+    lastEntry: '',
+    discount: 0,
+    dueAmount: 0,
+    completed: 0,
     notVisible: false,
+    brand: '',
+    model: '',
+    vehicleNo: '',
+    engineNo: '',
+    chassisNo: '',
+    yearMake: '',
+    color: '',
     vehicles: [] 
   };
 
@@ -60,19 +75,34 @@ const Customers = () => {
       category: customer.category || 'Retail',
       address: customer.address || '',
       vatNumber: customer.vatNumber || '',
+      vatNo: customer.vatNo || '',
       meter1: customer.meter1 || 0,
       serviceDate1: customer.serviceDate1 ? new Date(customer.serviceDate1).toISOString().split('T')[0] : '',
       accNo: customer.accNo || '',
       rep: customer.rep || '',
+      salesRep: customer.salesRep || '',
       cusGtn: customer.cusGtn || 0,
       isBadDebtor: customer.isBadDebtor || false,
+      badDebtorNote: customer.badDebtorNote || '',
       route: customer.route || '',
       creditPeriod: customer.creditPeriod || 0,
       targetAmount: customer.targetAmount || 0,
       use2Price: customer.use2Price || 0,
       loyaltyId: customer.loyaltyId || '',
       dob: customer.dob ? new Date(customer.dob).toISOString().split('T')[0] : '',
+      datePurchased: customer.datePurchased ? new Date(customer.datePurchased).toISOString().split('T')[0] : '',
+      lastEntry: customer.lastEntry ? new Date(customer.lastEntry).toISOString().split('T')[0] : '',
+      discount: customer.discount ?? customer.discountRate ?? 0,
+      dueAmount: customer.dueAmount || 0,
+      completed: customer.completed ?? customer.completedStatus ?? 0,
       notVisible: customer.notVisible || false,
+      brand: customer.brand || '',
+      model: customer.model || '',
+      vehicleNo: customer.vehicleNo || '',
+      engineNo: customer.engineNo || '',
+      chassisNo: customer.chassisNo || '',
+      yearMake: customer.yearMake || '',
+      color: customer.color || '',
       vehicles: customer.vehicles || []
     });
     setEditingId(customer._id);
@@ -88,7 +118,7 @@ const Customers = () => {
   const addVehicle = () => {
     setFormData({
       ...formData,
-      vehicles: [...formData.vehicles, { brand: '', model: '', vehicleNo: '', yearOfMake: '', color: '' }]
+      vehicles: [...formData.vehicles, { brand: '', model: '', vehicleNo: '', engineNo: '', chassisNo: '', yearOfMake: '', color: '' }]
     });
   };
 
@@ -108,27 +138,44 @@ const Customers = () => {
     e.preventDefault();
     try {
       const payload = {
+        code: formData.customerCode,
         customerCode: formData.customerCode,
         name: formData.name,
+        telephone: formData.telephone,
         telephoneNumbers: [formData.telephone],
         telephone1: formData.telephone1,
         creditLimit: formData.creditLimit,
         category: formData.category,
         address: formData.address,
         vatNumber: formData.vatNumber,
+        vatNo: formData.vatNo,
         meter1: formData.meter1,
         serviceDate1: formData.serviceDate1,
         accNo: formData.accNo,
         rep: formData.rep,
+        salesRep: formData.salesRep,
         cusGtn: formData.cusGtn,
         isBadDebtor: formData.isBadDebtor,
+        badDebtorNote: formData.badDebtorNote,
         route: formData.route,
         creditPeriod: formData.creditPeriod,
         targetAmount: formData.targetAmount,
         use2Price: formData.use2Price,
         loyaltyId: formData.loyaltyId,
         dob: formData.dob,
+        datePurchased: formData.datePurchased,
+        lastEntry: formData.lastEntry,
+        discount: formData.discount,
+        dueAmount: formData.dueAmount,
+        completed: formData.completed,
         notVisible: formData.notVisible,
+        brand: formData.brand,
+        model: formData.model,
+        vehicleNo: formData.vehicleNo,
+        engineNo: formData.engineNo,
+        chassisNo: formData.chassisNo,
+        yearMake: formData.yearMake,
+        color: formData.color,
         vehicles: formData.vehicles
       };
 
@@ -179,8 +226,16 @@ const Customers = () => {
                 <input type="text" className="input-field" value={formData.vatNumber} onChange={e => setFormData({...formData, vatNumber: e.target.value})} />
               </div>
               <div className="input-group">
+                <label className="input-label">VAT No (Legacy)</label>
+                <input type="text" className="input-field" value={formData.vatNo} onChange={e => setFormData({...formData, vatNo: e.target.value})} />
+              </div>
+              <div className="input-group">
                 <label className="input-label">Credit Limit (Rs.)</label>
                 <input type="number" className="input-field" value={formData.creditLimit} onChange={e => setFormData({...formData, creditLimit: Number(e.target.value)})} />
+              </div>
+              <div className="input-group">
+                <label className="input-label">Due Amount (Rs.)</label>
+                <input type="number" className="input-field" value={formData.dueAmount} onChange={e => setFormData({...formData, dueAmount: Number(e.target.value)})} />
               </div>
               <div className="input-group">
                 <label className="input-label">Category</label>
@@ -195,12 +250,24 @@ const Customers = () => {
                 <input type="text" className="input-field" value={formData.customerCode} onChange={e => setFormData({...formData, customerCode: e.target.value})} />
               </div>
               <div className="input-group">
+                <label className="input-label">Discount (%)</label>
+                <input type="number" className="input-field" value={formData.discount} onChange={e => setFormData({...formData, discount: Number(e.target.value)})} />
+              </div>
+              <div className="input-group">
                 <label className="input-label">Meter 1</label>
                 <input type="number" className="input-field" value={formData.meter1} onChange={e => setFormData({...formData, meter1: Number(e.target.value)})} />
               </div>
               <div className="input-group">
                 <label className="input-label">Last Service Date</label>
                 <input type="date" className="input-field" value={formData.serviceDate1} onChange={e => setFormData({...formData, serviceDate1: e.target.value})} />
+              </div>
+              <div className="input-group">
+                <label className="input-label">Date Purchased</label>
+                <input type="date" className="input-field" value={formData.datePurchased} onChange={e => setFormData({...formData, datePurchased: e.target.value})} />
+              </div>
+              <div className="input-group">
+                <label className="input-label">Last Entry</label>
+                <input type="date" className="input-field" value={formData.lastEntry} onChange={e => setFormData({...formData, lastEntry: e.target.value})} />
               </div>
               <div className="input-group">
                 <label className="input-label">Account No</label>
@@ -211,12 +278,24 @@ const Customers = () => {
                 <input type="text" className="input-field" value={formData.rep} onChange={e => setFormData({...formData, rep: e.target.value})} />
               </div>
               <div className="input-group">
+                <label className="input-label">Sales Rep (Alt)</label>
+                <input type="text" className="input-field" value={formData.salesRep} onChange={e => setFormData({...formData, salesRep: e.target.value})} />
+              </div>
+              <div className="input-group">
                 <label className="input-label">Credit Period (Days)</label>
                 <input type="number" className="input-field" value={formData.creditPeriod} onChange={e => setFormData({...formData, creditPeriod: Number(e.target.value)})} />
               </div>
               <div className="input-group">
                 <label className="input-label">Route</label>
                 <input type="text" className="input-field" value={formData.route} onChange={e => setFormData({...formData, route: e.target.value})} />
+              </div>
+              <div className="input-group">
+                <label className="input-label">Target Amount</label>
+                <input type="number" className="input-field" value={formData.targetAmount} onChange={e => setFormData({...formData, targetAmount: Number(e.target.value)})} />
+              </div>
+              <div className="input-group">
+                <label className="input-label">Use 2 Price</label>
+                <input type="number" className="input-field" value={formData.use2Price} onChange={e => setFormData({...formData, use2Price: Number(e.target.value)})} />
               </div>
               <div className="input-group">
                 <label className="input-label">Loyalty ID</label>
@@ -226,9 +305,51 @@ const Customers = () => {
                 <label className="input-label">DOB</label>
                 <input type="date" className="input-field" value={formData.dob} onChange={e => setFormData({...formData, dob: e.target.value})} />
               </div>
+              <div className="input-group">
+                <label className="input-label">Completed</label>
+                <input type="number" className="input-field" value={formData.completed} onChange={e => setFormData({...formData, completed: Number(e.target.value)})} />
+              </div>
               <div className="input-group" style={{ flexDirection: 'row', alignItems: 'center', gap: '0.5rem' }}>
                 <input type="checkbox" checked={formData.isBadDebtor} onChange={e => setFormData({...formData, isBadDebtor: e.target.checked})} />
                 <label className="input-label" style={{ marginBottom: 0 }}>Mark as Bad Debtor</label>
+              </div>
+              <div className="input-group">
+                <label className="input-label">Bad Debtor Note</label>
+                <input type="text" className="input-field" value={formData.badDebtorNote} onChange={e => setFormData({...formData, badDebtorNote: e.target.value})} />
+              </div>
+            </div>
+
+            <div style={{ marginTop: '2rem', borderTop: '1px solid var(--border-color)', paddingTop: '1.5rem' }}>
+              <h4 style={{ color: 'var(--accent-primary)', marginBottom: '1rem' }}>Primary Vehicle (Legacy Fields)</h4>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="input-group">
+                  <label className="input-label">Brand</label>
+                  <input type="text" className="input-field" value={formData.brand} onChange={e => setFormData({...formData, brand: e.target.value})} />
+                </div>
+                <div className="input-group">
+                  <label className="input-label">Model</label>
+                  <input type="text" className="input-field" value={formData.model} onChange={e => setFormData({...formData, model: e.target.value})} />
+                </div>
+                <div className="input-group">
+                  <label className="input-label">Vehicle No</label>
+                  <input type="text" className="input-field" value={formData.vehicleNo} onChange={e => setFormData({...formData, vehicleNo: e.target.value})} />
+                </div>
+                <div className="input-group">
+                  <label className="input-label">Engine No</label>
+                  <input type="text" className="input-field" value={formData.engineNo} onChange={e => setFormData({...formData, engineNo: e.target.value})} />
+                </div>
+                <div className="input-group">
+                  <label className="input-label">Chassis No</label>
+                  <input type="text" className="input-field" value={formData.chassisNo} onChange={e => setFormData({...formData, chassisNo: e.target.value})} />
+                </div>
+                <div className="input-group">
+                  <label className="input-label">Year Make</label>
+                  <input type="number" className="input-field" value={formData.yearMake} onChange={e => setFormData({...formData, yearMake: Number(e.target.value)})} />
+                </div>
+                <div className="input-group">
+                  <label className="input-label">Color</label>
+                  <input type="text" className="input-field" value={formData.color} onChange={e => setFormData({...formData, color: e.target.value})} />
+                </div>
               </div>
             </div>
 
@@ -256,6 +377,14 @@ const Customers = () => {
                       <div className="input-group">
                         <label className="input-label" style={{ fontSize: '0.7rem' }}>Model</label>
                         <input type="text" className="input-field" style={{ padding: '0.4rem' }} value={v.model} onChange={e => updateVehicle(idx, 'model', e.target.value)} placeholder="Corolla" />
+                      </div>
+                      <div className="input-group">
+                        <label className="input-label" style={{ fontSize: '0.7rem' }}>Engine No</label>
+                        <input type="text" className="input-field" style={{ padding: '0.4rem' }} value={v.engineNo} onChange={e => updateVehicle(idx, 'engineNo', e.target.value)} />
+                      </div>
+                      <div className="input-group">
+                        <label className="input-label" style={{ fontSize: '0.7rem' }}>Chassis No</label>
+                        <input type="text" className="input-field" style={{ padding: '0.4rem' }} value={v.chassisNo} onChange={e => updateVehicle(idx, 'chassisNo', e.target.value)} />
                       </div>
                       <div className="input-group">
                         <label className="input-label" style={{ fontSize: '0.7rem' }}>Year</label>

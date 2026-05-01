@@ -11,6 +11,7 @@ const Items = () => {
     code: '', 
     description: '', 
     nameSinhala: '', 
+    sellingPrice: 0,
     sellingPrice1: 0,
     sellingPrice2: 0,
     bikename: '',
@@ -18,12 +19,42 @@ const Items = () => {
     bikename2: '',
     bikename3: '',
     discount: 0,
+    discountRs: 0,
     roundOffValue: 0,
+    roundOff: 0,
+    roundDirection: 0,
+    roundOffApply: 0,
     cusWarrantyMonths: 0,
     supWarrantyMonths: 0,
     incentiveAmount: 0,
     freeIssueQty: 0,
-    status: 'A'
+    category: 'General',
+    subCategory: '',
+    productLine: '',
+    productGroup: 0,
+    catId: 0,
+    catRef: 0,
+    itmType: 'stock',
+    barcode: '',
+    genCode: '',
+    suppCode: '',
+    brand: '',
+    generic: '',
+    reorderLevel: 0,
+    reorderQuantity: 0,
+    maxQuantity: 0,
+    packSize: '',
+    masterPack: 0,
+    oldPrice: 0,
+    location: '',
+    quantity: 0,
+    value: 0,
+    status: 'A',
+    status1: '',
+    note: '',
+    remark: '',
+    color: 0,
+    colorRemark: ''
   });
 
   const fetchItems = async () => {
@@ -54,13 +85,22 @@ const Items = () => {
       bikename2: item.bikeNames?.[2] || '',
       bikename3: item.bikeNames?.[3] || '',
       discount: item.discount || 0,
+      discountRs: item.discountRs || 0,
       roundOffValue: item.roundOffValue || 0,
+      roundOff: item.roundOff || 0,
+      roundDirection: item.roundDirection || 0,
+      roundOffApply: item.roundOffApply || 0,
       cusWarrantyMonths: item.cusWarrantyMonths || 0,
       supWarrantyMonths: item.supWarrantyMonths || 0,
       incentiveAmount: item.incentiveAmount || 0,
       freeIssueQty: item.freeIssueQty || 0,
       category: item.category || 'General',
-      type: item.type || 'Stock',
+      subCategory: item.subCategory || '',
+      productLine: item.productLine || '',
+      productGroup: item.productGroup || 0,
+      catId: item.catId || 0,
+      catRef: item.catRef || 0,
+      itmType: item.itmType || 'stock',
       barcode: item.barcode || '',
       genCode: item.genCode || '',
       suppCode: item.suppCode || '',
@@ -72,14 +112,70 @@ const Items = () => {
       packSize: item.packSize || '',
       masterPack: item.masterPack || 0,
       oldPrice: item.oldPrice || 0,
-      status: item.status || 'A'
+      location: item.location || '',
+      quantity: item.quantity || 0,
+      value: item.value || 0,
+      status: item.status || 'A',
+      status1: item.status1 || '',
+      note: item.note || '',
+      remark: item.remark || '',
+      color: item.color || 0,
+      colorRemark: item.colorRemark || ''
     });
     setEditingId(item._id);
     setShowForm(true);
   };
 
   const handleAddNew = () => {
-    setFormData({ code: '', description: '', nameSinhala: '', sellingPrice: 0, category: 'General', type: 'Stock' });
+    setFormData({ 
+      code: '', 
+      description: '', 
+      nameSinhala: '', 
+      sellingPrice: 0,
+      sellingPrice1: 0,
+      sellingPrice2: 0,
+      bikename: '',
+      bikename1: '',
+      bikename2: '',
+      bikename3: '',
+      discount: 0,
+      discountRs: 0,
+      roundOffValue: 0,
+      roundOff: 0,
+      roundDirection: 0,
+      roundOffApply: 0,
+      cusWarrantyMonths: 0,
+      supWarrantyMonths: 0,
+      incentiveAmount: 0,
+      freeIssueQty: 0,
+      category: 'General',
+      subCategory: '',
+      productLine: '',
+      productGroup: 0,
+      catId: 0,
+      catRef: 0,
+      itmType: 'stock',
+      barcode: '',
+      genCode: '',
+      suppCode: '',
+      brand: '',
+      generic: '',
+      reorderLevel: 0,
+      reorderQuantity: 0,
+      maxQuantity: 0,
+      packSize: '',
+      masterPack: 0,
+      oldPrice: 0,
+      location: '',
+      quantity: 0,
+      value: 0,
+      status: 'A',
+      status1: '',
+      note: '',
+      remark: '',
+      color: 0,
+      colorRemark: ''
+    });
     setEditingId(null);
     setShowForm(!showForm);
   };
@@ -92,20 +188,46 @@ const Items = () => {
         description: formData.description,
         nameSinhala: formData.nameSinhala,
         sellingPrice: formData.sellingPrice,
+        sellingPrice1: formData.sellingPrice1,
+        sellingPrice2: formData.sellingPrice2,
+        discount: formData.discount,
+        discountRs: formData.discountRs,
+        roundOffValue: formData.roundOffValue,
+        roundOff: formData.roundOff,
+        roundDirection: formData.roundDirection,
+        roundOffApply: formData.roundOffApply,
+        cusWarrantyMonths: formData.cusWarrantyMonths,
+        supWarrantyMonths: formData.supWarrantyMonths,
+        incentiveAmount: formData.incentiveAmount,
+        freeIssueQty: formData.freeIssueQty,
         category: formData.category,
-        type: formData.type,
+        subCategory: formData.subCategory,
+        productLine: formData.productLine,
+        productGroup: formData.productGroup,
+        catId: formData.catId,
+        catRef: formData.catRef,
+        itmType: formData.itmType,
         barcode: formData.barcode,
         genCode: formData.genCode,
         suppCode: formData.suppCode,
         brand: formData.brand,
         generic: formData.generic,
+        bikeNames: [formData.bikename, formData.bikename1, formData.bikename2, formData.bikename3],
         reorderLevel: formData.reorderLevel,
         reorderQuantity: formData.reorderQuantity,
         maxQuantity: formData.maxQuantity,
         packSize: formData.packSize,
         masterPack: formData.masterPack,
         oldPrice: formData.oldPrice,
-        status: formData.status
+        location: formData.location,
+        quantity: formData.quantity,
+        value: formData.value,
+        status: formData.status,
+        status1: formData.status1,
+        note: formData.note,
+        remark: formData.remark,
+        color: formData.color,
+        colorRemark: formData.colorRemark
       };
 
       if (editingId) {
@@ -116,7 +238,55 @@ const Items = () => {
       }
 
       setShowForm(false);
-      setFormData({ code: '', description: '', nameSinhala: '', sellingPrice: 0, category: 'General', type: 'Stock' });
+      setFormData({ 
+        code: '', 
+        description: '', 
+        nameSinhala: '', 
+        sellingPrice: 0,
+        sellingPrice1: 0,
+        sellingPrice2: 0,
+        bikename: '',
+        bikename1: '',
+        bikename2: '',
+        bikename3: '',
+        discount: 0,
+        discountRs: 0,
+        roundOffValue: 0,
+        roundOff: 0,
+        roundDirection: 0,
+        roundOffApply: 0,
+        cusWarrantyMonths: 0,
+        supWarrantyMonths: 0,
+        incentiveAmount: 0,
+        freeIssueQty: 0,
+        category: 'General',
+        subCategory: '',
+        productLine: '',
+        productGroup: 0,
+        catId: 0,
+        catRef: 0,
+        itmType: 'stock',
+        barcode: '',
+        genCode: '',
+        suppCode: '',
+        brand: '',
+        generic: '',
+        reorderLevel: 0,
+        reorderQuantity: 0,
+        maxQuantity: 0,
+        packSize: '',
+        masterPack: 0,
+        oldPrice: 0,
+        location: '',
+        quantity: 0,
+        value: 0,
+        status: 'A',
+        status1: '',
+        note: '',
+        remark: '',
+        color: 0,
+        colorRemark: ''
+      });
       setEditingId(null);
       fetchItems(); // Refresh list
     } catch (error) {
@@ -164,6 +334,18 @@ const Items = () => {
               </select>
             </div>
             <div className="input-group">
+              <label className="input-label">Item Type</label>
+              <select className="input-field" value={formData.itmType} onChange={e => setFormData({...formData, itmType: e.target.value})}>
+                <option value="stock">Stock</option>
+                <option value="service">Service</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div className="input-group">
+              <label className="input-label">Sub Category</label>
+              <input type="text" className="input-field" value={formData.subCategory} onChange={e => setFormData({...formData, subCategory: e.target.value})} />
+            </div>
+            <div className="input-group">
               <label className="input-label">Selling Price 1 (Wholesale)</label>
               <input type="number" className="input-field" value={formData.sellingPrice1} onChange={e => setFormData({...formData, sellingPrice1: Number(e.target.value)})} />
             </div>
@@ -172,16 +354,44 @@ const Items = () => {
               <input type="number" className="input-field" value={formData.sellingPrice2} onChange={e => setFormData({...formData, sellingPrice2: Number(e.target.value)})} />
             </div>
             <div className="input-group">
+              <label className="input-label">Discount (%)</label>
+              <input type="number" className="input-field" value={formData.discount} onChange={e => setFormData({...formData, discount: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Round Off Value</label>
+              <input type="number" className="input-field" value={formData.roundOffValue} onChange={e => setFormData({...formData, roundOffValue: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
               <label className="input-label">Bike Compatibility (Model 1)</label>
               <input type="text" className="input-field" value={formData.bikename} onChange={e => setFormData({...formData, bikename: e.target.value})} placeholder="e.g. Pulsar 150" />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Bike Compatibility (Model 2)</label>
+              <input type="text" className="input-field" value={formData.bikename1} onChange={e => setFormData({...formData, bikename1: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Bike Compatibility (Model 3)</label>
+              <input type="text" className="input-field" value={formData.bikename2} onChange={e => setFormData({...formData, bikename2: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Bike Compatibility (Model 4)</label>
+              <input type="text" className="input-field" value={formData.bikename3} onChange={e => setFormData({...formData, bikename3: e.target.value})} />
             </div>
             <div className="input-group">
               <label className="input-label">Cus Warranty (Months)</label>
               <input type="number" className="input-field" value={formData.cusWarrantyMonths} onChange={e => setFormData({...formData, cusWarrantyMonths: Number(e.target.value)})} />
             </div>
             <div className="input-group">
+              <label className="input-label">Sup Warranty (Months)</label>
+              <input type="number" className="input-field" value={formData.supWarrantyMonths} onChange={e => setFormData({...formData, supWarrantyMonths: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
               <label className="input-label">Incentive (Rs.)</label>
               <input type="number" className="input-field" value={formData.incentiveAmount} onChange={e => setFormData({...formData, incentiveAmount: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Free Issue Qty</label>
+              <input type="number" className="input-field" value={formData.freeIssueQty} onChange={e => setFormData({...formData, freeIssueQty: Number(e.target.value)})} />
             </div>
             
             <div className="input-group">
@@ -189,8 +399,20 @@ const Items = () => {
               <input type="text" className="input-field" value={formData.barcode} onChange={e => setFormData({...formData, barcode: e.target.value})} />
             </div>
             <div className="input-group">
+              <label className="input-label">Gen Code</label>
+              <input type="text" className="input-field" value={formData.genCode} onChange={e => setFormData({...formData, genCode: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Supplier Code</label>
+              <input type="text" className="input-field" value={formData.suppCode} onChange={e => setFormData({...formData, suppCode: e.target.value})} />
+            </div>
+            <div className="input-group">
               <label className="input-label">Brand</label>
               <input type="text" className="input-field" value={formData.brand} onChange={e => setFormData({...formData, brand: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Generic</label>
+              <input type="text" className="input-field" value={formData.generic} onChange={e => setFormData({...formData, generic: e.target.value})} />
             </div>
             <div className="input-group">
               <label className="input-label">Reorder Level</label>
@@ -201,15 +423,92 @@ const Items = () => {
               <input type="number" className="input-field" value={formData.reorderQuantity} onChange={e => setFormData({...formData, reorderQuantity: Number(e.target.value)})} />
             </div>
             <div className="input-group">
+              <label className="input-label">Max Qty</label>
+              <input type="number" className="input-field" value={formData.maxQuantity} onChange={e => setFormData({...formData, maxQuantity: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
               <label className="input-label">Pack Size</label>
               <input type="text" className="input-field" value={formData.packSize} onChange={e => setFormData({...formData, packSize: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Master Pack</label>
+              <input type="number" className="input-field" value={formData.masterPack} onChange={e => setFormData({...formData, masterPack: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Old Price</label>
+              <input type="number" className="input-field" value={formData.oldPrice} onChange={e => setFormData({...formData, oldPrice: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Location</label>
+              <input type="text" className="input-field" value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Quantity</label>
+              <input type="number" className="input-field" value={formData.quantity} onChange={e => setFormData({...formData, quantity: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Value</label>
+              <input type="number" className="input-field" value={formData.value} onChange={e => setFormData({...formData, value: Number(e.target.value)})} />
             </div>
             <div className="input-group">
               <label className="input-label">Status</label>
               <select className="input-field" value={formData.status} onChange={e => setFormData({...formData, status: e.target.value})}>
                 <option value="A">Active</option>
-                <option value="I">Inactive</option>
+                <option value="Y">Yes</option>
+                <option value="N">No</option>
               </select>
+            </div>
+            <div className="input-group">
+              <label className="input-label">Status 1</label>
+              <input type="text" className="input-field" value={formData.status1} onChange={e => setFormData({...formData, status1: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Round Off</label>
+              <input type="number" className="input-field" value={formData.roundOff} onChange={e => setFormData({...formData, roundOff: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Round Direction</label>
+              <input type="number" className="input-field" value={formData.roundDirection} onChange={e => setFormData({...formData, roundDirection: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Round Off Apply</label>
+              <input type="number" className="input-field" value={formData.roundOffApply} onChange={e => setFormData({...formData, roundOffApply: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Discount (Rs.)</label>
+              <input type="number" className="input-field" value={formData.discountRs} onChange={e => setFormData({...formData, discountRs: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Product Line</label>
+              <input type="text" className="input-field" value={formData.productLine} onChange={e => setFormData({...formData, productLine: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Product Group</label>
+              <input type="number" className="input-field" value={formData.productGroup} onChange={e => setFormData({...formData, productGroup: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Cat Id</label>
+              <input type="number" className="input-field" value={formData.catId} onChange={e => setFormData({...formData, catId: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Cat Ref</label>
+              <input type="number" className="input-field" value={formData.catRef} onChange={e => setFormData({...formData, catRef: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Color</label>
+              <input type="number" className="input-field" value={formData.color} onChange={e => setFormData({...formData, color: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Color Remark</label>
+              <input type="text" className="input-field" value={formData.colorRemark} onChange={e => setFormData({...formData, colorRemark: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Note</label>
+              <input type="text" className="input-field" value={formData.note} onChange={e => setFormData({...formData, note: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Remark</label>
+              <input type="text" className="input-field" value={formData.remark} onChange={e => setFormData({...formData, remark: e.target.value})} />
             </div>
             <div style={{ gridColumn: 'span 2', display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
               <button type="button" className="btn btn-secondary" onClick={() => setShowForm(false)}>Cancel</button>
