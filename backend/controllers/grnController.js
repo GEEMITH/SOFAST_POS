@@ -40,15 +40,35 @@ const createGRN = async (req, res) => {
 
     const createdGrn = await grn.save();
 
-    // Increment Stock and update last GRN price
+    // Increment Stock and update last GRN price and optional sellPrice — handle location-aware updates
     for (const line of lineItems) {
-      await Item.findOneAndUpdate(
-        { code: line.itemCode, "locations.0": { $exists: true } },
-        { 
-          $inc: { "locations.0.quantity": line.quantity },
+      const locCode = line.locationCode || 'MAIN';
+
+      // Update the matching location quantity if exists, otherwise push a new location entry
+      const updateResult = await Item.findOneAndUpdate(
+        { code: line.itemCode, "locations.locationCode": locCode },
+        {
+          $inc: { ["locations.$.quantity"]: line.quantity },
           $set: { lastGrnPrice: line.unitPrice, priceUpdateDate: new Date() }
-        }
+        },
+        { new: true }
       );
+
+      if (!updateResult) {
+        // location not found — push new location
+        await Item.findOneAndUpdate(
+          { code: line.itemCode },
+          {
+            $push: { locations: { locationCode: locCode, quantity: line.quantity } },
+            $set: { lastGrnPrice: line.unitPrice, priceUpdateDate: new Date() }
+          }
+        );
+      }
+
+      // Optionally update selling price when provided
+      if (typeof line.sellPrice === 'number' && line.sellPrice > 0) {
+        await Item.findOneAndUpdate({ code: line.itemCode }, { $set: { sellingPrice: line.sellPrice } });
+      }
     }
 
     // Update Supplier Balance (Module 6.5)

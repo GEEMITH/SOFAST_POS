@@ -117,8 +117,8 @@ import DebtorGivenDate from './pages/Reports/AccountingReports/DebtorGivenDate';
 import DebtorWithSettlements from './pages/Reports/AccountingReports/DebtorWithSettlements';
 import CreditorWithSettlement from './pages/Reports/AccountingReports/CreditorWithSettlement';
 import CreditorNotSettledSummary from './pages/Reports/AccountingReports/CreditorNotSettledSummary';
-import BankDepositCheque from './pages/Reports/AccountingReports/BankDepositCheque';
-import BankDepositCash from './pages/Reports/AccountingReports/BankDepositCash';
+import ReportsBankDepositCheque from './pages/Reports/AccountingReports/BankDepositCheque';
+import ReportsBankDepositCash from './pages/Reports/AccountingReports/BankDepositCash';
 import CollectionDetails from './pages/Reports/AccountingReports/CollectionDetails';
 import DailyTransactions from './pages/Reports/AccountingReports/DailyTransactions';
 import BankAccountReport from './pages/Reports/AccountingReports/BankAccountReport';
@@ -401,8 +401,8 @@ function App() {
           <Route path="reports/accounting-reports/creditor-report/with-settlement" element={<CreditorWithSettlement />} />
           <Route path="reports/accounting-reports/creditor-report/not-settled-summary" element={<CreditorNotSettledSummary />} />
           <Route path="reports/accounting-reports/bank-deposit" element={<BankDeposit />} />
-          <Route path="reports/accounting-reports/bank-deposit/cheque" element={<BankDepositCheque />} />
-          <Route path="reports/accounting-reports/bank-deposit/cash" element={<BankDepositCash />} />
+          <Route path="reports/accounting-reports/bank-deposit/cheque" element={<ReportsBankDepositCheque />} />
+          <Route path="reports/accounting-reports/bank-deposit/cash" element={<ReportsBankDepositCash />} />
           <Route path="reports/accounting-reports/collection-details" element={<CollectionDetails />} />
           <Route path="reports/accounting-reports/daily-transactions" element={<DailyTransactions />} />
           <Route path="reports/accounting-reports/bank-account" element={<BankAccountReport />} />

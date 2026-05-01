@@ -4,6 +4,8 @@ const grnLineSchema = new mongoose.Schema({
   itemCode: { type: String, required: true },
   quantity: { type: Number, required: true },
   unitPrice: { type: Number, required: true },
+  sellPrice: { type: Number },
+  locationCode: { type: String, default: 'MAIN' },
   totalValue: { type: Number, required: true },
   tqty: Number, // Total Qty
   TVAL: Number, // Total Value (Rate * Qty)
