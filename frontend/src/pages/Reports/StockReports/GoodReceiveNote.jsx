@@ -60,7 +60,7 @@ const GoodReceiveNote = () => {
       masterPoRef: form.masterPoRef,
       paidBy: form.paidBy,
       date: form.date,
-      lineItems: lineItems.map(l => ({ itemCode: l.itemCode, description: l.description, quantity: Number(l.quantity || 0), unitPrice: Number(l.unitPrice || 0), sellPrice: Number(l.sellPrice || 0), discount: Number(l.discount || 0), locationCode: l.locationCode, total: Number(l.total || 0) })),
+      lineItems: lineItems.map(l => ({ itemCode: l.itemCode, description: l.description, quantity: Number(l.quantity || 0), unitPrice: Number(l.unitPrice || 0), sellPrice: Number(l.sellPrice || 0), discount: Number(l.discount || 0), locationCode: l.locationCode, totalValue: Number(l.total || 0) })),
       grnValue: processTotals()
     };
 
