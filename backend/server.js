@@ -72,6 +72,22 @@ app.use('/api/locations', masterRoutes);
 app.use('/api/banks', masterRoutes);
 app.use('/api/payment-types', masterRoutes);
 app.use('/api/payment-type-groups', masterRoutes);
+app.use('/api/routes', masterRoutes);
+app.use('/api/alternative-products', masterRoutes);
+app.use('/api/discounts', masterRoutes);
+app.use('/api/discount-items', masterRoutes);
+app.use('/api/discount-prices', masterRoutes);
+app.use('/api/insurance-companies', masterRoutes);
+app.use('/api/bikes', masterRoutes);
+app.use('/api/catalogs', masterRoutes);
+app.use('/api/catalog-items', masterRoutes);
+app.use('/api/categories', masterRoutes);
+app.use('/api/sub-categories', masterRoutes);
+app.use('/api/generics', masterRoutes);
+app.use('/api/pack-sizes', masterRoutes);
+app.use('/api/stores', masterRoutes);
+app.use('/api/warranty-notes', masterRoutes);
+app.use('/api/item-suppliers', masterRoutes);
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

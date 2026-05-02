@@ -6,6 +6,7 @@ const ServiceGroup = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [formData, setFormData] = useState({ jg: '', description: '' });
 
   useEffect(() => {
     fetchData();
@@ -14,11 +15,35 @@ const ServiceGroup = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      setData([]);
+      const response = await axios.get(`${API_URL}/api/job-groups`);
+      setData(response.data || []);
       setLoading(false);
     } catch (err) {
       setError(err.message);
       setLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(`${API_URL}/api/job-groups`, {
+        jg: formData.jg,
+        description: formData.description
+      });
+      setFormData({ jg: '', description: '' });
+      fetchData();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`${API_URL}/api/job-groups/${id}`);
+      fetchData();
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -31,8 +56,49 @@ const ServiceGroup = () => {
         <h1>Service Group</h1>
         <p>Manage service groups</p>
       </div>
-      <div className="glass-panel" style={{ padding: '2rem' }}>
-        <p>Service group management interface coming soon...</p>
+      <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '1rem' }}>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Group Code (JG)"
+            value={formData.jg}
+            onChange={(e) => setFormData({ ...formData, jg: e.target.value })}
+            required
+          />
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Description"
+            value={formData.description}
+            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            required
+          />
+          <button type="submit" className="btn btn-primary">Add Group</button>
+        </form>
+      </div>
+
+      <div className="glass-panel" style={{ padding: '1.5rem' }}>
+        <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <th style={{ padding: '1rem 0' }}>JG</th>
+              <th>Description</th>
+              <th style={{ width: '120px' }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((item) => (
+              <tr key={item._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                <td style={{ padding: '1rem 0' }}>{item.jg}</td>
+                <td>{item.description}</td>
+                <td>
+                  <button className="btn btn-secondary" onClick={() => handleDelete(item._id)}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

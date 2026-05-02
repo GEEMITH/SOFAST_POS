@@ -6,6 +6,7 @@ const CategoryMasterFile = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [formData, setFormData] = useState({ code: '', description: '', discount: '' });
 
   useEffect(() => {
     fetchData();
@@ -14,11 +15,36 @@ const CategoryMasterFile = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      setData([]);
+      const response = await axios.get(`${API_URL}/api/categories`);
+      setData(response.data || []);
       setLoading(false);
     } catch (err) {
       setError(err.message);
       setLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(`${API_URL}/api/categories`, {
+        code: formData.code,
+        description: formData.description,
+        discount: formData.discount === '' ? 0 : Number(formData.discount)
+      });
+      setFormData({ code: '', description: '', discount: '' });
+      fetchData();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`${API_URL}/api/categories/${id}`);
+      fetchData();
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -31,8 +57,59 @@ const CategoryMasterFile = () => {
         <h1>Category Master File</h1>
         <p>Manage category master data</p>
       </div>
-      <div className="glass-panel" style={{ padding: '2rem' }}>
-        <p>Category master file management interface coming soon...</p>
+      <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: '1rem' }}>
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Code"
+            value={formData.code}
+            onChange={(e) => setFormData({ ...formData, code: e.target.value })}
+            required
+          />
+          <input
+            type="text"
+            className="input-field"
+            placeholder="Description"
+            value={formData.description}
+            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            required
+          />
+          <input
+            type="number"
+            className="input-field"
+            placeholder="Discount"
+            value={formData.discount}
+            onChange={(e) => setFormData({ ...formData, discount: e.target.value })}
+            min="0"
+          />
+          <button type="submit" className="btn btn-primary">Add Category</button>
+        </form>
+      </div>
+
+      <div className="glass-panel" style={{ padding: '1.5rem' }}>
+        <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <th style={{ padding: '1rem 0' }}>Code</th>
+              <th>Description</th>
+              <th>Discount</th>
+              <th style={{ width: '120px' }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((item) => (
+              <tr key={item._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                <td style={{ padding: '1rem 0' }}>{item.code}</td>
+                <td>{item.description}</td>
+                <td>{item.discount ?? 0}</td>
+                <td>
+                  <button className="btn btn-secondary" onClick={() => handleDelete(item._id)}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

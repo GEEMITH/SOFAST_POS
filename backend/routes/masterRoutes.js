@@ -16,6 +16,22 @@ const Bank = require('../models/Bank');
 const Banks = require('../models/Banks');
 const PaymentType = require('../models/PaymentType');
 const PaymentTypeGroup = require('../models/PaymentTypeGroup');
+const Route = require('../models/Route');
+const GroupDetail = require('../models/GroupDetail');
+const Discount = require('../models/Discount');
+const DiscountItem = require('../models/DiscountItem');
+const DiscountPrice = require('../models/DiscountPrice');
+const InsuranceCompany = require('../models/InsuranceCompany');
+const Bike = require('../models/Bike');
+const Catalog = require('../models/Catalog');
+const CatalogItem = require('../models/CatalogItem');
+const Category = require('../models/Category');
+const SubCategory = require('../models/SubCategory');
+const Generic = require('../models/Generic');
+const PackSize = require('../models/PackSize');
+const Store = require('../models/Store');
+const WarrantyNote = require('../models/WarrantyNote');
+const ItemSupplier = require('../models/ItemSupplier');
 
 // Model Map for generic routing
 const modelMap = {
@@ -30,7 +46,23 @@ const modelMap = {
   '/api/locations': Location,
   '/api/banks': Banks,
   '/api/payment-types': PaymentType,
-  '/api/payment-type-groups': PaymentTypeGroup
+  '/api/payment-type-groups': PaymentTypeGroup,
+  '/api/routes': Route,
+  '/api/alternative-products': GroupDetail,
+  '/api/discounts': Discount,
+  '/api/discount-items': DiscountItem,
+  '/api/discount-prices': DiscountPrice,
+  '/api/insurance-companies': InsuranceCompany,
+  '/api/bikes': Bike,
+  '/api/catalogs': Catalog,
+  '/api/catalog-items': CatalogItem,
+  '/api/categories': Category,
+  '/api/sub-categories': SubCategory,
+  '/api/generics': Generic,
+  '/api/pack-sizes': PackSize,
+  '/api/stores': Store,
+  '/api/warranty-notes': WarrantyNote,
+  '/api/item-suppliers': ItemSupplier
 };
 
 // Middleware to attach the correct model based on base URL
