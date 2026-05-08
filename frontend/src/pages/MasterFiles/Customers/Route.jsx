@@ -6,7 +6,8 @@ const Route = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [formData, setFormData] = useState({ code: '', description: '' });
+  const [selectedRouteId, setSelectedRouteId] = useState('');
+  const [formData, setFormData] = useState({ code: '', name: '', description: '' });
 
   useEffect(() => {
     fetchData();
@@ -28,16 +29,30 @@ const Route = () => {
     e.preventDefault();
     try {
       await axios.post(`${API_URL}/api/routes`, formData);
-      setFormData({ code: '', description: '' });
+      setFormData({ code: '', name: '', description: '' });
+      setSelectedRouteId('');
       fetchData();
     } catch (err) {
       setError(err.message);
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleNew = () => {
+    setFormData({ code: '', name: '', description: '' });
+    setSelectedRouteId('');
+    setError(null);
+  };
+
+  const handleDelete = async () => {
+    if (!selectedRouteId) {
+      setError('Please select a route to delete.');
+      return;
+    }
+
     try {
-      await axios.delete(`${API_URL}/api/routes/${id}`);
+      await axios.delete(`${API_URL}/api/routes/${selectedRouteId}`);
+      setFormData({ code: '', name: '', description: '' });
+      setSelectedRouteId('');
       fetchData();
     } catch (err) {
       setError(err.message);
@@ -54,7 +69,7 @@ const Route = () => {
         <p>Manage routes</p>
       </div>
       <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '1rem' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1.5fr', gap: '1rem' }}>
           <input
             type="text"
             className="input-field"
@@ -66,12 +81,24 @@ const Route = () => {
           <input
             type="text"
             className="input-field"
+            placeholder="Name"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            required
+          />
+          <input
+            type="text"
+            className="input-field"
             placeholder="Description"
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             required
           />
-          <button type="submit" className="btn btn-primary">Add Route</button>
+          <div style={{ gridColumn: 'span 3', display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+            <button type="button" className="btn btn-info" onClick={handleNew}>New</button>
+            <button type="submit" className="btn btn-primary">Save</button>
+            <button type="button" className="btn btn-secondary" onClick={handleDelete} disabled={!selectedRouteId}>Delete</button>
+          </div>
         </form>
       </div>
 
@@ -80,18 +107,32 @@ const Route = () => {
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
               <th style={{ padding: '1rem 0' }}>Code</th>
+              <th>Name</th>
               <th>Description</th>
-              <th style={{ width: '120px' }}>Action</th>
             </tr>
           </thead>
           <tbody>
             {data.map((item) => (
-              <tr key={item._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <tr
+                key={item._id}
+                style={{
+                  borderBottom: '1px solid var(--border-color)',
+                  cursor: 'pointer',
+                  backgroundColor: selectedRouteId === item._id ? 'rgba(255, 255, 255, 0.06)' : 'transparent'
+                }}
+                onClick={() => {
+                  setSelectedRouteId(item._id);
+                  setFormData({
+                    code: item.code || '',
+                    name: item.name || '',
+                    description: item.description || ''
+                  });
+                  setError(null);
+                }}
+              >
                 <td style={{ padding: '1rem 0' }}>{item.code}</td>
+                <td>{item.name || '-'}</td>
                 <td>{item.description}</td>
-                <td>
-                  <button className="btn btn-secondary" onClick={() => handleDelete(item._id)}>Delete</button>
-                </td>
               </tr>
             ))}
           </tbody>
