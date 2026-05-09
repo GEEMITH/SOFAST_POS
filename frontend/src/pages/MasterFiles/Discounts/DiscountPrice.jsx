@@ -6,7 +6,8 @@ const DiscountPrice = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [formData, setFormData] = useState({ price: 0, price1: 0, discount: 0, roundValue: 0, roundDirection: 0 });
+  const [selectedPriceId, setSelectedPriceId] = useState('');
+  const [formData, setFormData] = useState({ priceFrom: '', priceTo: '', discount: '', roundOff: '' });
 
   useEffect(() => {
     fetchData();
@@ -28,22 +29,35 @@ const DiscountPrice = () => {
     e.preventDefault();
     try {
       await axios.post(`${API_URL}/api/discount-prices`, {
-        price: Number(formData.price || 0),
-        price1: Number(formData.price1 || 0),
+        price: Number(formData.priceFrom || 0),
+        price1: Number(formData.priceTo || 0),
         discount: Number(formData.discount || 0),
-        roundValue: Number(formData.roundValue || 0),
-        roundDirection: Number(formData.roundDirection || 0)
+        roundValue: Number(formData.roundOff || 0),
+        roundDirection: 0
       });
-      setFormData({ price: 0, price1: 0, discount: 0, roundValue: 0, roundDirection: 0 });
+      setFormData({ priceFrom: '', priceTo: '', discount: '', roundOff: '' });
+      setSelectedPriceId('');
       fetchData();
     } catch (err) {
       setError(err.message);
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleClear = () => {
+    setFormData({ priceFrom: '', priceTo: '', discount: '', roundOff: '' });
+    setSelectedPriceId('');
+    setError(null);
+  };
+
+  const handleDelete = async () => {
+    if (!selectedPriceId) {
+      setError('Select a price row first to delete.');
+      return;
+    }
+
     try {
-      await axios.delete(`${API_URL}/api/discount-prices/${id}`);
+      await axios.delete(`${API_URL}/api/discount-prices/${selectedPriceId}`);
+      handleClear();
       fetchData();
     } catch (err) {
       setError(err.message);
@@ -60,43 +74,50 @@ const DiscountPrice = () => {
         <p>Manage price discounts</p>
       </div>
       <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr auto', gap: '1rem' }}>
-          <input
-            type="number"
-            className="input-field"
-            placeholder="Price"
-            value={formData.price}
-            onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
-          />
-          <input
-            type="number"
-            className="input-field"
-            placeholder="Price1"
-            value={formData.price1}
-            onChange={(e) => setFormData({ ...formData, price1: Number(e.target.value) })}
-          />
-          <input
-            type="number"
-            className="input-field"
-            placeholder="Discount"
-            value={formData.discount}
-            onChange={(e) => setFormData({ ...formData, discount: Number(e.target.value) })}
-          />
-          <input
-            type="number"
-            className="input-field"
-            placeholder="Round Value"
-            value={formData.roundValue}
-            onChange={(e) => setFormData({ ...formData, roundValue: Number(e.target.value) })}
-          />
-          <input
-            type="number"
-            className="input-field"
-            placeholder="Round Direction"
-            value={formData.roundDirection}
-            onChange={(e) => setFormData({ ...formData, roundDirection: Number(e.target.value) })}
-          />
-          <button type="submit" className="btn btn-primary">Add Price Discount</button>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr auto auto auto', gap: '1rem', alignItems: 'end' }}>
+          <div>
+            <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.4rem', color: 'var(--text-muted)' }}>Price From</label>
+            <input
+              type="number"
+              className="input-field"
+              placeholder="Enter price from"
+              value={formData.priceFrom}
+              onChange={(e) => setFormData({ ...formData, priceFrom: e.target.value })}
+            />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.4rem', color: 'var(--text-muted)' }}>To</label>
+            <input
+              type="number"
+              className="input-field"
+              placeholder="Enter price to"
+              value={formData.priceTo}
+              onChange={(e) => setFormData({ ...formData, priceTo: e.target.value })}
+            />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.4rem', color: 'var(--text-muted)' }}>Discount</label>
+            <input
+              type="number"
+              className="input-field"
+              placeholder="Enter discount"
+              value={formData.discount}
+              onChange={(e) => setFormData({ ...formData, discount: e.target.value })}
+            />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.4rem', color: 'var(--text-muted)' }}>Round Off</label>
+            <input
+              type="number"
+              className="input-field"
+              placeholder="Enter round off"
+              value={formData.roundOff}
+              onChange={(e) => setFormData({ ...formData, roundOff: e.target.value })}
+            />
+          </div>
+          <button type="submit" className="btn btn-primary" style={{ minWidth: '88px', height: '56px' }}>Save</button>
+          <button type="button" className="btn btn-secondary" onClick={handleDelete} disabled={!selectedPriceId} style={{ minWidth: '88px', height: '56px', opacity: selectedPriceId ? 1 : 0.6 }}>Delete</button>
+          <button type="button" className="btn btn-info" onClick={handleClear} style={{ minWidth: '88px', height: '56px' }}>Clear</button>
         </form>
       </div>
 
@@ -104,25 +125,36 @@ const DiscountPrice = () => {
         <table style={{ width: '100%', textAlign: 'left', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
-              <th style={{ padding: '1rem 0' }}>Price</th>
-              <th>Price1</th>
+              <th style={{ padding: '1rem 0' }}>Price From</th>
+              <th>To</th>
               <th>Discount</th>
-              <th>Round Value</th>
-              <th>Round Direction</th>
-              <th style={{ width: '120px' }}>Action</th>
+              <th>Round Off</th>
             </tr>
           </thead>
           <tbody>
             {data.map((item) => (
-              <tr key={item._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <tr
+                key={item._id}
+                style={{
+                  borderBottom: '1px solid var(--border-color)',
+                  cursor: 'pointer',
+                  backgroundColor: selectedPriceId === item._id ? 'rgba(255, 255, 255, 0.06)' : 'transparent'
+                }}
+                onClick={() => {
+                  setSelectedPriceId(item._id);
+                  setFormData({
+                    priceFrom: item.price ?? '',
+                    priceTo: item.price1 ?? '',
+                    discount: item.discount ?? '',
+                    roundOff: item.roundValue ?? ''
+                  });
+                  setError(null);
+                }}
+              >
                 <td style={{ padding: '1rem 0' }}>{item.price}</td>
                 <td>{item.price1}</td>
                 <td>{item.discount}</td>
                 <td>{item.roundValue}</td>
-                <td>{item.roundDirection}</td>
-                <td>
-                  <button className="btn btn-secondary" onClick={() => handleDelete(item._id)}>Delete</button>
-                </td>
               </tr>
             ))}
           </tbody>
