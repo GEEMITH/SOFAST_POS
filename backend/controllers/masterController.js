@@ -27,6 +27,27 @@ const create = async (req, res) => {
   }
 };
 
+const update = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const data = { ...req.body };
+
+    // Compatibility fix for models using different field names for 'code'
+    if (req.Model.modelName === 'JobGroup' && data.code && !data.jg) {
+      data.jg = data.code;
+    }
+
+    const updated = await req.Model.findByIdAndUpdate(id, data, { new: true, runValidators: true });
+    if (!updated) {
+      return res.status(404).json({ message: 'Entry not found' });
+    }
+
+    res.json(updated);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
 const remove = async (req, res) => {
   try {
     const { id } = req.params;
@@ -37,4 +58,4 @@ const remove = async (req, res) => {
   }
 };
 
-module.exports = { getAll, create, remove };
+module.exports = { getAll, create, update, remove };

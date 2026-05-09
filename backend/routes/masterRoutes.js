@@ -80,6 +80,7 @@ router.route('/')
   .post(masterController.create);
 
 router.route('/:id')
+  .put(masterController.update)
   .delete(masterController.remove);
 
 module.exports = router;
