@@ -1,2 +1,2 @@
-const API_URL = "https://sofast-cloud-api123.duckdns.org";
+const API_URL = "http://localhost:5000";
 export default API_URL;
