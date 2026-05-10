@@ -32,6 +32,8 @@ const PackSize = require('../models/PackSize');
 const Store = require('../models/Store');
 const WarrantyNote = require('../models/WarrantyNote');
 const ItemSupplier = require('../models/ItemSupplier');
+const Supplier = require('../models/Supplier');
+const Label = require('../models/Label');
 
 // Model Map for generic routing
 const modelMap = {
@@ -62,7 +64,9 @@ const modelMap = {
   '/api/pack-sizes': PackSize,
   '/api/stores': Store,
   '/api/warranty-notes': WarrantyNote,
-  '/api/item-suppliers': ItemSupplier
+  '/api/item-suppliers': ItemSupplier,
+  '/api/suppliers': Supplier,
+  '/api/labels': Label
 };
 
 // Middleware to attach the correct model based on base URL

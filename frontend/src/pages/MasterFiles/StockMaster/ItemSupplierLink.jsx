@@ -4,12 +4,15 @@ import API_URL from '../../../config';
 
 const ItemSupplierLink = () => {
   const [data, setData] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [formData, setFormData] = useState({ code: '', suppCode: '' });
+  const [selectedId, setSelectedId] = useState(null);
 
   useEffect(() => {
     fetchData();
+    fetchSuppliers();
   }, []);
 
   const fetchData = async () => {
@@ -24,27 +27,66 @@ const ItemSupplierLink = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const fetchSuppliers = async () => {
     try {
-      await axios.post(`${API_URL}/api/item-suppliers`, {
-        code: formData.code,
-        suppCode: formData.suppCode
-      });
-      setFormData({ code: '', suppCode: '' });
+      const response = await axios.get(`${API_URL}/api/suppliers`);
+      setSuppliers(response.data || []);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleNew = () => {
+    setFormData({ code: '', suppCode: '' });
+    setSelectedId(null);
+  };
+
+  const handleSave = async () => {
+    if (!formData.code || !formData.suppCode) {
+      setError('Item code and supplier are required');
+      return;
+    }
+
+    try {
+      if (selectedId) {
+        await axios.put(`${API_URL}/api/item-suppliers/${selectedId}`, {
+          code: formData.code,
+          suppCode: formData.suppCode
+        });
+      } else {
+        await axios.post(`${API_URL}/api/item-suppliers`, {
+          code: formData.code,
+          suppCode: formData.suppCode
+        });
+      }
+      handleNew();
       fetchData();
     } catch (err) {
       setError(err.message);
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async () => {
+    if (!selectedId) {
+      setError('Please select a row to delete');
+      return;
+    }
+
     try {
-      await axios.delete(`${API_URL}/api/item-suppliers/${id}`);
+      await axios.delete(`${API_URL}/api/item-suppliers/${selectedId}`);
+      handleNew();
       fetchData();
     } catch (err) {
       setError(err.message);
     }
+  };
+
+  const handleRowClick = (item) => {
+    setSelectedId(item._id);
+    setFormData({
+      code: item.code || '',
+      suppCode: item.suppCode || ''
+    });
   };
 
   if (loading) return <div className="page-content">Loading...</div>;
@@ -56,26 +98,41 @@ const ItemSupplierLink = () => {
         <h1>Item Supplier Link</h1>
         <p>Manage item supplier links</p>
       </div>
+
       <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '2rem' }}>
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: '1rem' }}>
-          <input
-            type="text"
-            className="input-field"
-            placeholder="Item Code"
-            value={formData.code}
-            onChange={(e) => setFormData({ ...formData, code: e.target.value })}
-            required
-          />
-          <input
-            type="text"
-            className="input-field"
-            placeholder="Supplier Code"
-            value={formData.suppCode}
-            onChange={(e) => setFormData({ ...formData, suppCode: e.target.value })}
-            required
-          />
-          <button type="submit" className="btn btn-primary">Add Link</button>
-        </form>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+          <div>
+            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>Item Code</label>
+            <input
+              type="text"
+              className="input-field"
+              value={formData.code}
+              onChange={(e) => setFormData({ ...formData, code: e.target.value })}
+            />
+          </div>
+
+          <div>
+            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>Supplier</label>
+            <select
+              className="input-field"
+              value={formData.suppCode}
+              onChange={(e) => setFormData({ ...formData, suppCode: e.target.value })}
+            >
+              <option value="">Select Supplier</option>
+              {suppliers.map((s) => (
+                <option key={s._id} value={s.code}>
+                  {s.code} - {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <button onClick={handleNew} className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>New</button>
+          <button onClick={handleSave} className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>Save</button>
+          <button onClick={handleDelete} className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>Delete</button>
+        </div>
       </div>
 
       <div className="glass-panel" style={{ padding: '1.5rem' }}>
@@ -84,17 +141,22 @@ const ItemSupplierLink = () => {
             <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
               <th style={{ padding: '1rem 0' }}>Item Code</th>
               <th>Supplier Code</th>
-              <th style={{ width: '120px' }}>Action</th>
             </tr>
           </thead>
           <tbody>
             {data.map((item) => (
-              <tr key={item._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <tr
+                key={item._id}
+                onClick={() => handleRowClick(item)}
+                style={{
+                  borderBottom: '1px solid var(--border-color)',
+                  cursor: 'pointer',
+                  backgroundColor: selectedId === item._id ? 'rgba(59, 130, 246, 0.1)' : 'transparent',
+                  transition: 'background-color 0.2s'
+                }}
+              >
                 <td style={{ padding: '1rem 0' }}>{item.code}</td>
                 <td>{item.suppCode}</td>
-                <td>
-                  <button className="btn btn-secondary" onClick={() => handleDelete(item._id)}>Delete</button>
-                </td>
               </tr>
             ))}
           </tbody>

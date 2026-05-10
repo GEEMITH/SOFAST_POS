@@ -33,6 +33,8 @@ const shipmentRoutes = require('./routes/shipmentRoutes');
 const jobRoutes = require('./routes/jobRoutes');
 const invoiceNoteRoutes = require('./routes/invoiceNoteRoutes');
 const bankAccountRoutes = require('./routes/bankAccountRoutes');
+const damageClaimReturnNoteRoutes = require('./routes/damageClaimReturnNoteRoutes');
+const claimRoutes = require('./routes/claimRoutes');
 
 // API Endpoints
 app.use('/api/auth', authRoutes);
@@ -51,12 +53,14 @@ app.use('/api/logs', logRoutes);
 app.use('/api/returns', returnRoutes);
 app.use('/api/damages', damageRoutes);
 app.use('/api/gtns', gtnRoutes);
+app.use('/api/claims', claimRoutes);
 app.use('/api/config', configRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/shipments', shipmentRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/invoice-notes', invoiceNoteRoutes);
 app.use('/api/bank-accounts', bankAccountRoutes);
+app.use('/api/damage-claim-return-notes', damageClaimReturnNoteRoutes);
 
 // Master Data Routes (Generic)
 const masterRoutes = require('./routes/masterRoutes');
@@ -88,6 +92,8 @@ app.use('/api/pack-sizes', masterRoutes);
 app.use('/api/stores', masterRoutes);
 app.use('/api/warranty-notes', masterRoutes);
 app.use('/api/item-suppliers', masterRoutes);
+app.use('/api/suppliers', masterRoutes);
+app.use('/api/labels', masterRoutes);
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

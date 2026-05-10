@@ -55,7 +55,19 @@ const Items = () => {
     remark: '',
     color: 0,
     colorRemark: ''
+    ,
+    bulkItem: false,
+    decimalNotAllow: false,
+    costChange: false,
+    showInPO: false,
+    allowBelowCost: false,
+    lastGrnPrice: 0,
+    lastGrn: ''
   });
+
+
+  // selected item for top-level actions
+  const [selectedItemId, setSelectedItemId] = useState(null);
 
   const fetchItems = async () => {
     try {
@@ -120,10 +132,18 @@ const Items = () => {
       note: item.note || '',
       remark: item.remark || '',
       color: item.color || 0,
-      colorRemark: item.colorRemark || ''
+      colorRemark: item.colorRemark || '',
+      bulkItem: item.bulkItem || false,
+      decimalNotAllow: item.decimalNotAllow || false,
+      costChange: item.costChange || false,
+      showInPO: item.showInPO || false,
+      allowBelowCost: item.allowBelowCost || false,
+      lastGrnPrice: item.lastGrnPrice || 0,
+      lastGrn: item.lastGrn || ''
     });
     setEditingId(item._id);
     setShowForm(true);
+    setSelectedItemId(item._id);
   };
 
   const handleAddNew = () => {
@@ -175,9 +195,47 @@ const Items = () => {
       remark: '',
       color: 0,
       colorRemark: ''
+      ,
+      bulkItem: false,
+      decimalNotAllow: false,
+      costChange: false,
+      showInPO: false,
+      allowBelowCost: false,
+      lastGrnPrice: 0,
+      lastGrn: ''
     });
     setEditingId(null);
+    setSelectedItemId(null);
     setShowForm(!showForm);
+  };
+
+  const handleDeleteSelected = async () => {
+    const id = selectedItemId || editingId;
+    if (!id) return alert('Select an item to delete (click Edit or a row)');
+    if (!confirm('Delete selected item?')) return;
+    try {
+      await axios.delete(`${API_URL}/api/items/${id}`);
+      setSelectedItemId(null);
+      setEditingId(null);
+      fetchItems();
+    } catch (err) {
+      console.error(err);
+      alert('Failed to delete item');
+    }
+  };
+
+  const exportToExcel = () => {
+    // simple CSV export
+    const headers = ['code','description','sellingPrice','quantity','category','brand','generic'];
+    const rows = items.map(i => headers.map(h => (`"${(i[h] ?? '').toString().replace(/"/g,'""')}"`)).join(','));
+    const csv = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'items_export.csv';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const handleSubmit = async (e) => {
@@ -208,6 +266,13 @@ const Items = () => {
         catRef: formData.catRef,
         itmType: formData.itmType,
         barcode: formData.barcode,
+        bulkItem: formData.bulkItem,
+        decimalNotAllow: formData.decimalNotAllow,
+        costChange: formData.costChange,
+        showInPO: formData.showInPO,
+        allowBelowCost: formData.allowBelowCost,
+        lastGrnPrice: formData.lastGrnPrice,
+        lastGrn: formData.lastGrn,
         genCode: formData.genCode,
         suppCode: formData.suppCode,
         brand: formData.brand,
@@ -285,7 +350,14 @@ const Items = () => {
         note: '',
         remark: '',
         color: 0,
-        colorRemark: ''
+        colorRemark: '',
+        bulkItem: false,
+        decimalNotAllow: false,
+        costChange: false,
+        showInPO: false,
+        allowBelowCost: false,
+        lastGrnPrice: 0,
+        lastGrn: ''
       });
       setEditingId(null);
       fetchItems(); // Refresh list
@@ -299,9 +371,13 @@ const Items = () => {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <h2>Inventory Items</h2>
-        <button className="btn btn-primary" onClick={handleAddNew}>
-          {showForm && !editingId ? 'Cancel' : '+ Add New Item'}
-        </button>
+        <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <button className="btn btn-secondary" onClick={handleAddNew}>New</button>
+          <button className="btn btn-secondary" onClick={handleDeleteSelected}>Delete</button>
+          <button className="btn btn-primary" onClick={() => { setShowForm(true); }}>{editingId ? 'Save' : 'Save'}</button>
+          <button className="btn btn-secondary" onClick={() => window.alert('Open Link / Item-Supplier link')}>Link</button>
+          <button className="btn btn-secondary" onClick={exportToExcel}>Excel</button>
+        </div>
       </div>
 
       {showForm && (
@@ -397,6 +473,34 @@ const Items = () => {
             <div className="input-group">
               <label className="input-label">Barcode</label>
               <input type="text" className="input-field" value={formData.barcode} onChange={e => setFormData({...formData, barcode: e.target.value})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Bulk Item</label>
+              <input type="checkbox" className="input-field" checked={!!formData.bulkItem} onChange={e => setFormData({...formData, bulkItem: e.target.checked})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Decimal Not Allow</label>
+              <input type="checkbox" className="input-field" checked={!!formData.decimalNotAllow} onChange={e => setFormData({...formData, decimalNotAllow: e.target.checked})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Cost Change Allowed</label>
+              <input type="checkbox" className="input-field" checked={!!formData.costChange} onChange={e => setFormData({...formData, costChange: e.target.checked})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Show in P.O. (STK 0)</label>
+              <input type="checkbox" className="input-field" checked={!!formData.showInPO} onChange={e => setFormData({...formData, showInPO: e.target.checked})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Allow Inv Below Cost</label>
+              <input type="checkbox" className="input-field" checked={!!formData.allowBelowCost} onChange={e => setFormData({...formData, allowBelowCost: e.target.checked})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Last GRN Price</label>
+              <input type="number" className="input-field" value={formData.lastGrnPrice || 0} onChange={e => setFormData({...formData, lastGrnPrice: Number(e.target.value)})} />
+            </div>
+            <div className="input-group">
+              <label className="input-label">Last GRN</label>
+              <input type="text" className="input-field" value={formData.lastGrn || ''} onChange={e => setFormData({...formData, lastGrn: e.target.value})} />
             </div>
             <div className="input-group">
               <label className="input-label">Gen Code</label>
@@ -536,13 +640,21 @@ const Items = () => {
             </thead>
             <tbody>
               {items.map((i) => (
-                <tr key={i._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                <tr
+                  key={i._id}
+                  onClick={() => setSelectedItemId(i._id)}
+                  style={{
+                    borderBottom: '1px solid var(--border-color)',
+                    backgroundColor: selectedItemId === i._id ? 'rgba(59, 130, 246, 0.06)' : 'transparent',
+                    cursor: 'pointer'
+                  }}
+                >
                   <td style={{ padding: '1rem 0.5rem', fontWeight: 'bold' }}>{i.code}</td>
                   <td style={{ padding: '1rem 0.5rem' }}>{i.description}</td>
                   <td style={{ padding: '1rem 0.5rem' }}>Rs. {i.sellingPrice}</td>
                   <td style={{ padding: '1rem 0.5rem' }}>{i.nameSinhala || '-'}</td>
                   <td style={{ padding: '1rem 0.5rem' }}>
-                    <button className="btn btn-secondary" style={{ padding: '0.25rem 0.75rem' }} onClick={() => handleEdit(i)}>Edit</button>
+                    <button className="btn btn-secondary" style={{ padding: '0.25rem 0.75rem' }} onClick={(e) => { e.stopPropagation(); handleEdit(i); }}>Edit</button>
                   </td>
                 </tr>
               ))}
