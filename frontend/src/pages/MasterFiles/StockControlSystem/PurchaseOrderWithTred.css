@@ -1,0 +1,195 @@
+.purchase-order-with-trend-page {
+  padding-bottom: 24px;
+}
+
+.po-alert {
+  background: rgba(220, 53, 69, 0.15);
+  color: #ffb7bf;
+  border: 1px solid rgba(220, 53, 69, 0.35);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.po-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #a7f3d0;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.po-filter-panel,
+.po-list-panel {
+  background: rgba(14, 24, 44, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.po-filter-panel {
+  margin-bottom: 18px;
+}
+
+.po-top-row,
+.po-bottom-row {
+  display: grid;
+  gap: 14px;
+  align-items: end;
+}
+
+.po-top-row {
+  grid-template-columns: 160px 160px minmax(280px, 1fr) auto;
+}
+
+.po-bottom-row {
+  grid-template-columns: minmax(260px, 360px);
+  margin-top: 16px;
+}
+
+.po-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.po-field label {
+  color: #c7d2fe;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.po-field input,
+.po-field select {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f8fafc;
+  padding: 0 12px;
+  outline: none;
+}
+
+.po-field input:focus,
+.po-field select:focus {
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+.po-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.po-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 18px 0;
+}
+
+.btn-view,
+.btn-excel,
+.btn-new,
+.btn-save {
+  border: none;
+  border-radius: 10px;
+  height: 40px;
+  padding: 0 18px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-save { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.btn-new { background: linear-gradient(135deg, #334155, #475569); }
+.btn-view { background: linear-gradient(135deg, #059669, #047857); }
+.btn-excel { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+.po-list-panel {
+  margin-top: 18px;
+}
+
+.po-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.po-list-header h3 {
+  margin: 0;
+  color: #e2e8f0;
+}
+
+.po-list-header span {
+  color: #94a3b8;
+  font-size: 0.92rem;
+}
+
+.po-table-wrap {
+  overflow: auto;
+  border-radius: 12px;
+}
+
+.po-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.po-table th,
+.po-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.po-table th {
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.po-table td {
+  color: #e2e8f0;
+}
+
+.po-empty {
+  text-align: center !important;
+  color: #94a3b8 !important;
+  padding: 28px 14px !important;
+}
+
+@media (max-width: 1100px) {
+  .po-top-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .po-supplier-field {
+    grid-column: 1 / -1;
+  }
+
+  .po-actions {
+    justify-content: flex-start;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .po-top-row,
+  .po-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  .po-actions {
+    width: 100%;
+  }
+
+  .po-actions button {
+    flex: 1 1 120px;
+  }
+}
