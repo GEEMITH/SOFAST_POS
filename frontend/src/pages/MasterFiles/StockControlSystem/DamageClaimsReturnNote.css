@@ -9,12 +9,12 @@
 .page-header h1 {
   margin: 0 0 6px;
   font-size: 28px;
-  color: #f2f4f8;
+  color: #000080;
 }
 
 .page-header p {
   margin: 0;
-  color: #aab4c3;
+  color: #000000;
 }
 
 .error-banner {

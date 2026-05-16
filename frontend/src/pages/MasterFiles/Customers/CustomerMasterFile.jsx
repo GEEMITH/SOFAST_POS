@@ -307,41 +307,51 @@ const CustomerMasterFile = () => {
               value={formData.accNo}
               onChange={(e) => setFormData({ ...formData, accNo: e.target.value })}
             />
-            <input
-              type="number"
-              className="input-field"
-              placeholder="Target"
-              value={formData.targetAmount}
-              onChange={(e) => setFormData({ ...formData, targetAmount: Number(e.target.value) })}
-            />
-            <input
-              type="number"
-              className="input-field"
-              placeholder="Discount"
-              value={formData.discount}
-              onChange={(e) => setFormData({ ...formData, discount: Number(e.target.value) })}
-            />
-            <input
-              type="number"
-              className="input-field"
-              placeholder="Credit Limit"
-              value={formData.creditLimit}
-              onChange={(e) => setFormData({ ...formData, creditLimit: Number(e.target.value) })}
-            />
-            <input
-              type="number"
-              className="input-field"
-              placeholder="Due Amount"
-              value={formData.dueAmount}
-              onChange={(e) => setFormData({ ...formData, dueAmount: Number(e.target.value) })}
-            />
-            <input
-              type="number"
-              className="input-field"
-              placeholder="Credit Period (Days)"
-              value={formData.creditPeriod}
-              onChange={(e) => setFormData({ ...formData, creditPeriod: Number(e.target.value) })}
-            />
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text-muted)' }}>Target Amount</label>
+              <input
+                type="number"
+                className="input-field"
+                value={formData.targetAmount}
+                onChange={(e) => setFormData({ ...formData, targetAmount: Number(e.target.value) })}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text-muted)' }}>Discount</label>
+              <input
+                type="number"
+                className="input-field"
+                value={formData.discount}
+                onChange={(e) => setFormData({ ...formData, discount: Number(e.target.value) })}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text-muted)' }}>Credit Limit</label>
+              <input
+                type="number"
+                className="input-field"
+                value={formData.creditLimit}
+                onChange={(e) => setFormData({ ...formData, creditLimit: Number(e.target.value) })}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text-muted)' }}>Due Amount</label>
+              <input
+                type="number"
+                className="input-field"
+                value={formData.dueAmount}
+                onChange={(e) => setFormData({ ...formData, dueAmount: Number(e.target.value) })}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.85rem', marginBottom: '0.5rem', fontWeight: '500', color: 'var(--text-muted)' }}>Credit Period (Days)</label>
+              <input
+                type="number"
+                className="input-field"
+                value={formData.creditPeriod}
+                onChange={(e) => setFormData({ ...formData, creditPeriod: Number(e.target.value) })}
+              />
+            </div>
             <textarea
               className="input-field"
               placeholder="Description / Notes"

@@ -85,8 +85,6 @@ import DealerPO from './pages/MasterFiles/StockControlSystem/DealerPO';
 import Expenses from './pages/SalesAndServices/Expenses';
 import Invoice from './pages/SalesAndServices/Invoice';
 import InvoiceTemporary from './pages/SalesAndServices/InvoiceTemporary';
-import JobAllocation from './pages/SalesAndServices/JobAllocation';
-import LabourAllocation from './pages/SalesAndServices/LabourAllocation';
 import Settlements from './pages/SalesAndServices/Settlements';
 import WarrantyCardInformation from './pages/SalesAndServices/WarrantyCardInformation';
 import WarrantyClaim from './pages/SalesAndServices/WarrantyClaim';
@@ -326,8 +324,6 @@ function App() {
           <Route path="sales-services/invoice" element={<Invoice />} />
           <Route path="sales-services/invoice-pos" element={<POS />} />
           <Route path="sales-services/invoice-temporary" element={<InvoiceTemporary />} />
-          <Route path="sales-services/job-allocation" element={<JobAllocation />} />
-          <Route path="sales-services/labour-allocation" element={<LabourAllocation />} />
           <Route path="sales-services/product-catalog" element={<ProductCatalog />} />
           <Route path="sales-services/settlements" element={<Settlements />} />
           <Route path="sales-services/settlements/cash" element={<SettlementsCash />} />
