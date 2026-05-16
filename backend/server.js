@@ -35,6 +35,7 @@ const invoiceNoteRoutes = require('./routes/invoiceNoteRoutes');
 const bankAccountRoutes = require('./routes/bankAccountRoutes');
 const damageClaimReturnNoteRoutes = require('./routes/damageClaimReturnNoteRoutes');
 const claimRoutes = require('./routes/claimRoutes');
+const supplierReturnRoutes = require('./routes/supplierReturnRoutes');
 
 // API Endpoints
 app.use('/api/auth', authRoutes);
@@ -61,6 +62,7 @@ app.use('/api/jobs', jobRoutes);
 app.use('/api/invoice-notes', invoiceNoteRoutes);
 app.use('/api/bank-accounts', bankAccountRoutes);
 app.use('/api/damage-claim-return-notes', damageClaimReturnNoteRoutes);
+app.use('/api/supplier-returns', supplierReturnRoutes);
 
 // Master Data Routes (Generic)
 const masterRoutes = require('./routes/masterRoutes');

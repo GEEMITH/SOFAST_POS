@@ -400,4 +400,55 @@ const importBulkGRN = async (req, res) => {
   }
 };
 
-module.exports = { getGRNs, getGrnHead, getGrnQuery, createGRN, importBulkGRN };
+// @desc    Get unsettled GRNs
+// @route   GET /api/grns/unsettled
+// @access  Private
+const getUnsettledGRNs = async (req, res) => {
+  try {
+    // Find GRNs where setValue is strictly less than grnValue (unpaid or partially paid)
+    // We use $expr to compare two fields in the same document
+    const grns = await GRN.find({ $expr: { $lt: ["$setValue", "$grnValue"] } }).sort({ createdAt: -1 });
+    res.json(grns);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Settle a GRN (add payment)
+// @route   POST /api/grns/:id/settle
+// @access  Private
+const settleGRN = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { amount } = req.body;
+    
+    if (!amount || amount <= 0) {
+      return res.status(400).json({ message: 'Invalid settlement amount' });
+    }
+
+    const grn = await GRN.findById(id);
+    if (!grn) return res.status(404).json({ message: 'GRN not found' });
+
+    const balance = grn.grnValue - (grn.setValue || 0);
+    if (amount > balance) {
+      return res.status(400).json({ message: `Amount exceeds balance of ${balance}` });
+    }
+
+    grn.setValue = (grn.setValue || 0) + Number(amount);
+    await grn.save();
+
+    // Decrease the due amount for the supplier since we paid them
+    if (grn.supplierCode) {
+      await Supplier.findOneAndUpdate(
+        { code: grn.supplierCode },
+        { $inc: { dueAmount: -Number(amount) } }
+      );
+    }
+
+    res.json({ message: 'Settlement successful', grn });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = { getGRNs, getGrnHead, getGrnQuery, createGRN, importBulkGRN, getUnsettledGRNs, settleGRN };
