@@ -261,7 +261,24 @@ function App() {
           <Route path="users" element={<UserManagement />} />
           <Route path="logs" element={<AuditLogs />} />
           <Route path="master-data" element={<MasterData />} />
-          {/* Top-level routes removed per user request: items, grn, gtn, free-issues, shipments, suppliers, estimates, purchase-orders, returns, damages, adjustments */}
+          <Route path="items" element={<Items />} />
+          <Route path="suppliers" element={<Suppliers />} />
+          <Route path="grn" element={<GRN />} />
+          <Route path="gtn" element={<GTN />} />
+          <Route path="returns" element={<Returns />} />
+          <Route path="stock-adjustment" element={<StockAdjustments />} />
+          <Route path="settlement" element={<Settlements />} />
+
+          <Route path="data-entry/items" element={<Items />} />
+          <Route path="data-entry/customers" element={<Customers />} />
+          <Route path="data-entry/suppliers" element={<Suppliers />} />
+          <Route path="data-entry/grn" element={<GRN />} />
+          <Route path="data-entry/gtn" element={<GTN />} />
+          <Route path="data-entry/returns" element={<Returns />} />
+          <Route path="data-entry/stock-adjustment" element={<StockAdjustments />} />
+          <Route path="data-entry/settlement" element={<Settlements />} />
+
+          {/* Legacy routes kept for compatibility with existing menu items and bookmarks */}
           <Route path="settings" element={<Settings />} />
           
           {/* Master Files Routes */}
