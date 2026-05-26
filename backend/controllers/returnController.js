@@ -24,26 +24,51 @@ const createReturn = async (req, res) => {
     const returnNumber = await DocNumber.generateNextNumber('RTN');
 
     const returnNote = new ReturnNote({
-      returnNumber,
+      returnNo: returnNumber,
       customerName,
       originalInvoiceNo: invoiceNumber,
       lineItems,
       returnType,
-      isPosted: true
+      isActiveInStock: true
     });
 
     const savedReturn = await returnNote.save();
 
-    // Update Stock (Add back to stock)
+    // Update Stock (Add back to stock to MAIN location and increment overall quantity)
     for (const item of lineItems) {
-      await Item.findOneAndUpdate(
-        { code: item.itemCode, "locations.0": { $exists: true } },
-        { $inc: { "locations.0.quantity": item.quantity } }
+      const locCode = 'MAIN';
+      const qty = Number(item.quantity || 0);
+      const rate = Number(item.unitPrice || 0);
+      const val = qty * rate;
+
+      const updateResult = await Item.findOneAndUpdate(
+        { code: item.itemCode, "locations.locationCode": locCode },
+        { 
+          $inc: { 
+            "locations.$.quantity": qty, 
+            "locations.$.value": val,
+            quantity: qty,
+            value: val
+          } 
+        },
+        { new: true }
       );
+
+      if (!updateResult) {
+        // Location MAIN not found, push it
+        await Item.findOneAndUpdate(
+          { code: item.itemCode },
+          { 
+            $push: { locations: { locationCode: locCode, quantity: qty, value: val } },
+            $inc: { quantity: qty, value: val }
+          }
+        );
+      }
     }
 
     res.status(201).json(savedReturn);
   } catch (error) {
+    console.error(error);
     res.status(400).json({ message: error.message });
   }
 };

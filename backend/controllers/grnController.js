@@ -105,7 +105,8 @@ const getGrnHead = async (req, res) => {
       grnvalue: g.grnValue,
       returnvalue: g.returnValue,
       name: supplierMap[g.supplierCode] || '',
-      setvalue: g.setValue
+      setvalue: g.setValue,
+      lineItems: g.lineItems || []
     }));
 
     res.json(head);

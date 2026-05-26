@@ -25,6 +25,7 @@ const gtnLineSchema = new mongoose.Schema({
 
 const gtnSchema = new mongoose.Schema({
   no: { type: String, required: true, unique: true },
+  fromLocation: String,
   customerCode: String, // Destination customer/location code
   customerName: String,
   date: { type: Date, default: Date.now },

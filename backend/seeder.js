@@ -33,11 +33,21 @@ const InsuranceCompany = require('./models/InsuranceCompany');
 const Bike            = require('./models/Bike');
 const Worker          = require('./models/Worker');
 const SystemConfig    = require('./models/SystemConfig');
+const GRN             = require('./models/GRN');
+const GTN             = require('./models/GTN');
+const StockAdjustment = require('./models/StockAdjustment');
+const ReturnNote      = require('./models/ReturnNote');
 
 // ── Connection ────────────────────────────────────────────────────────────────
 const connectDB = async () => {
   const conn = await mongoose.connect(process.env.MONGODB_URI);
   console.log(`✔  MongoDB connected: ${conn.connection.host}`);
+  try {
+    await conn.connection.db.collection('gtns').dropIndex('gtnNumber_1');
+    console.log('✔  Dropped stale gtnNumber_1 index');
+  } catch (err) {
+    // Stale index might not exist, safe to ignore
+  }
 };
 
 // ── Seed Data ─────────────────────────────────────────────────────────────────
@@ -212,7 +222,8 @@ const SUPPLIERS = [
     address: 'Colombo 10',
     telephone: '0112667788',
     email: 'sales@lankalub.lk',
-    contactPerson: 'Rohan Perera'
+    contactPerson: 'Rohan Perera',
+    dueAmount: 0
   },
   {
     code: 'SUP-002',
@@ -220,7 +231,8 @@ const SUPPLIERS = [
     address: 'Gampaha',
     telephone: '0332456789',
     email: 'info@autopartsdirect.lk',
-    contactPerson: 'Priya Fernando'
+    contactPerson: 'Priya Fernando',
+    dueAmount: 43900
   },
   {
     code: 'SUP-003',
@@ -228,7 +240,8 @@ const SUPPLIERS = [
     address: 'Colombo 3',
     telephone: '0112345678',
     email: 'orders@boschlanka.com',
-    contactPerson: 'Kasun Jayawardena'
+    contactPerson: 'Kasun Jayawardena',
+    dueAmount: 15000
   }
 ];
 
@@ -426,6 +439,248 @@ const DOC_NUMBERS = [
   { docType: 'DMG', prefix: 'DMG', currentNumber: 1,    padding: 4 }
 ];
 
+const GRNS = [
+  {
+    no: 101,
+    grnNumber: 'GRN-0101',
+    supplierCode: 'SUP-001',
+    supplier: 'SUP-001',
+    supplierInvoiceNo: 'INV-7890',
+    invoice: 'INV-7890',
+    grnValue: 200000,
+    setValue: 200000,
+    returnValue: 0,
+    paidBy: 1, // Cash
+    userCode: 'admin',
+    time: '10:30 AM',
+    date: new Date('2026-05-15T10:30:00Z'),
+    isPosted: true,
+    paymentStatus: 'paid',
+    lineItems: [
+      {
+        no: 1,
+        code: 'ITM-001',
+        itemCode: 'ITM-001',
+        description: 'Castrol GTX Engine Oil 4L',
+        quantity: 20,
+        unitPrice: 10000,
+        sellPrice: 12500,
+        locationCode: 'MAIN',
+        totalValue: 200000
+      }
+    ]
+  },
+  {
+    no: 102,
+    grnNumber: 'GRN-0102',
+    supplierCode: 'SUP-002',
+    supplier: 'SUP-002',
+    supplierInvoiceNo: 'INV-9901',
+    invoice: 'INV-9901',
+    grnValue: 43900,
+    setValue: 0,
+    returnValue: 0,
+    paidBy: 0, // Credit
+    userCode: 'admin',
+    time: '02:15 PM',
+    date: new Date('2026-05-20T14:15:00Z'),
+    isPosted: true,
+    paymentStatus: 'pending',
+    lineItems: [
+      {
+        no: 1,
+        code: 'ITM-003',
+        itemCode: 'ITM-003',
+        description: 'NGK Spark Plug BKR6E',
+        quantity: 50,
+        unitPrice: 650,
+        sellPrice: 850,
+        locationCode: 'MAIN',
+        totalValue: 32500
+      },
+      {
+        no: 2,
+        code: 'ITM-004',
+        itemCode: 'ITM-004',
+        description: 'Champion Oil Filter',
+        quantity: 30,
+        unitPrice: 380,
+        sellPrice: 550,
+        locationCode: 'MAIN',
+        totalValue: 11400
+      }
+    ]
+  },
+  {
+    no: 103,
+    grnNumber: 'GRN-0103',
+    supplierCode: 'SUP-003',
+    supplier: 'SUP-003',
+    supplierInvoiceNo: 'INV-B882',
+    invoice: 'INV-B882',
+    grnValue: 25000,
+    setValue: 10000,
+    returnValue: 0,
+    paidBy: 0, // Credit
+    userCode: 'manager',
+    time: '11:00 AM',
+    date: new Date('2026-05-22T11:00:00Z'),
+    isPosted: true,
+    paymentStatus: 'partial',
+    lineItems: [
+      {
+        no: 1,
+        code: 'ITM-002',
+        itemCode: 'ITM-002',
+        description: 'Bosch Wiper Blade Set 24"',
+        quantity: 10,
+        unitPrice: 2500,
+        sellPrice: 3500,
+        locationCode: 'MAIN',
+        totalValue: 25000
+      }
+    ]
+  }
+];
+
+const GTNS = [
+  {
+    no: 'GTN-0001',
+    fromLocation: 'MAIN',
+    customerCode: 'SHOP',
+    customerName: 'Shop Floor',
+    date: new Date('2026-05-24T09:00:00Z'),
+    totalValue: 71000,
+    paidAmount: 0,
+    paidBy: 0,
+    userCode: 'admin',
+    lineItems: [
+      {
+        itemCode: 'ITM-001',
+        description: 'Castrol GTX Engine Oil 4L',
+        quantity: 5,
+        sellingRate: 12500,
+        SellingRate: 12500,
+        discount: 0,
+        value: 62500
+      },
+      {
+        itemCode: 'ITM-003',
+        description: 'NGK Spark Plug BKR6E',
+        quantity: 10,
+        sellingRate: 850,
+        SellingRate: 850,
+        discount: 0,
+        value: 8500
+      }
+    ]
+  },
+  {
+    no: 'GTN-0002',
+    fromLocation: 'MAIN',
+    customerCode: 'STORE2',
+    customerName: 'Store 2',
+    date: new Date('2026-05-25T15:30:00Z'),
+    totalValue: 10500,
+    paidAmount: 0,
+    paidBy: 0,
+    userCode: 'manager',
+    lineItems: [
+      {
+        itemCode: 'ITM-002',
+        description: 'Bosch Wiper Blade Set 24"',
+        quantity: 3,
+        sellingRate: 3500,
+        SellingRate: 3500,
+        discount: 0,
+        value: 10500
+      }
+    ]
+  }
+];
+
+const STOCK_ADJUSTMENTS = [
+  {
+    adjustmentNumber: 'ADJ-0001',
+    adjType: 'physical-count',
+    locationCode: 'MAIN',
+    totalVarianceValue: 20000,
+    isPosted: true,
+    date: new Date('2026-05-23T11:45:00Z'),
+    lineItems: [
+      {
+        itemCode: 'ITM-001',
+        systemQty: 40,
+        physicalQty: 42,
+        varianceQty: 2,
+        unitValue: 10000
+      }
+    ]
+  },
+  {
+    adjustmentNumber: 'ADJ-0002',
+    adjType: 'damage',
+    locationCode: 'MAIN',
+    totalVarianceValue: -760,
+    isPosted: true,
+    date: new Date('2026-05-24T16:20:00Z'),
+    lineItems: [
+      {
+        itemCode: 'ITM-004',
+        systemQty: 80,
+        physicalQty: 78,
+        varianceQty: -2,
+        unitValue: 380
+      }
+    ]
+  }
+];
+
+const RETURNS = [
+  {
+    returnNo: 'RTN-0001',
+    originalInvoiceNo: 'INV-1000',
+    customerCode: 'CUS-0003',
+    customerName: 'Silva Motors',
+    date: new Date('2026-05-25T14:00:00Z'),
+    returnType: 'customer_return',
+    totalValue: 12500,
+    isActiveInStock: true,
+    userCode: 'cashier',
+    lineItems: [
+      {
+        itemCode: 'ITM-001',
+        quantity: 1,
+        unitPrice: 12500,
+        costPrice: 10000,
+        isDamage: false
+      }
+    ]
+  },
+  {
+    returnNo: 'RTN-0002',
+    originalInvoiceNo: 'INV-1002',
+    customerCode: 'CUS-0001',
+    customerName: 'Walk-in Customer',
+    date: new Date('2026-05-26T09:15:00Z'),
+    returnType: 'damage_return',
+    totalValue: 1700,
+    isActiveInStock: true,
+    userCode: 'admin',
+    lineItems: [
+      {
+        itemCode: 'ITM-003',
+        quantity: 2,
+        unitPrice: 850,
+        costPrice: 650,
+        isDamage: true,
+        damageCode: 'DMG-01',
+        remark: 'Defective electrode'
+      }
+    ]
+  }
+];
+
 // ── Seeder ────────────────────────────────────────────────────────────────────
 
 const step = (label, fn) => fn().then(() => console.log(`  ✔  ${label}`));
@@ -463,7 +718,11 @@ const importData = async () => {
       Bike.deleteMany(),
       Worker.deleteMany(),
       SystemConfig.deleteMany(),
-      DocNumber.deleteMany()
+      DocNumber.deleteMany(),
+      GRN.deleteMany(),
+      GTN.deleteMany(),
+      StockAdjustment.deleteMany(),
+      ReturnNote.deleteMany()
     ]);
     console.log('🗑   Existing data cleared\n');
 
@@ -495,6 +754,10 @@ const importData = async () => {
     await step('Items',                             () => Item.insertMany(ITEMS));
     await step('System config',                     () => SystemConfig.create(SYSTEM_CONFIG));
     await step('Document number generators',        () => DocNumber.insertMany(DOC_NUMBERS));
+    await step('Goods Received Notes (GRN)',         () => GRN.insertMany(GRNS));
+    await step('Goods Transfer Notes (GTN)',         () => GTN.insertMany(GTNS));
+    await step('Stock Adjustments',                 () => StockAdjustment.insertMany(STOCK_ADJUSTMENTS));
+    await step('Customer Returns',                  () => ReturnNote.insertMany(RETURNS));
 
     console.log('\n✅  Seed complete!\n');
     console.log('  Credentials:');

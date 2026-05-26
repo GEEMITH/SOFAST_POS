@@ -95,24 +95,11 @@ const HorizontalMenu = ({ label, items }) => {
 };
 
 const DashboardLayout = () => {
+  const location = useLocation();
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   const isAdmin = user.type === 'admin';
 
   const menuItems = [
-    {
-      label: 'Data Entry',
-      menuKey: 'data-entry',
-      items: [
-        { to: '/dashboard/data-entry/customers', label: 'Customers' },
-        { to: '/dashboard/data-entry/items', label: 'Items' },
-        { to: '/dashboard/data-entry/suppliers', label: 'Suppliers' },
-        { to: '/dashboard/data-entry/grn', label: 'GRN' },
-        { to: '/dashboard/data-entry/gtn', label: 'GTN' },
-        { to: '/dashboard/data-entry/stock-adjustment', label: 'Stock Adjustment' },
-        { to: '/dashboard/data-entry/returns', label: 'Returns' },
-        { to: '/dashboard/data-entry/settlement', label: 'Settlement' },
-      ]
-    },
     {
       label: 'Master Files',
       menuKey: 'master-files',
